@@ -5,9 +5,9 @@ import { AuthProvider, useAuth } from './AuthContext.js';
 import { RouteGuard } from './RouteGuard.js';
 import { AppShell, type SidebarRowItem } from '../components/ui/AppShell.js';
 import { NavBar, type NavItem } from '../components/ui/NavBar.js';
+import { UserProfileMenu } from '../components/ui/UserProfileMenu.js';
 import { Spinner } from '../components/ui/Spinner.js';
 import { Button } from '../components/ui/Button.js';
-import { Badge } from '../components/ui/Badge.js';
 
 // Lazy Loaded Feature Routes
 const OverviewPage = lazy(() => import('../features/overview/OverviewPage.js'));
@@ -25,8 +25,8 @@ const BloodBankPage = lazy(() => import('../features/blood-bank/BloodBankPage.js
 const ForecastPage = lazy(() => import('../features/forecast/ForecastPage.js'));
 const AnalyticsPage = lazy(() => import('../features/analytics/AnalyticsPage.js'));
 const AdminPage = lazy(() => import('../features/admin/AdminPage.js'));
+const PrivacyPolicyPage = lazy(() => import('../features/privacy/PrivacyPolicyPage.js'));
 const NotFoundPage = lazy(() => import('../features/not-found/NotFoundPage.js'));
-const DesignCheckPage = lazy(() => import('../features/design-check/DesignCheckPage.js'));
 
 function LoadingFallback(): React.ReactElement {
   return (
@@ -36,147 +36,223 @@ function LoadingFallback(): React.ReactElement {
   );
 }
 
-function AppContent(): React.ReactElement {
-  const location = useLocation();
-  const navigate = useNavigate();
-  const { user, isAuthenticated, logout } = useAuth();
+export function getRoleNavItems(
+  role: string | undefined,
+  isAuthenticated: boolean,
+  currentPath: string
+): NavItem[] {
+  // 1. Unauthenticated visitors: only public research and overview pages
+  if (!isAuthenticated || !role) {
+    return [
+      { label: 'Overview', href: '/', active: currentPath === '/' },
+      { label: 'Benchmark Metrics', href: '/research', active: currentPath === '/research' }
+    ];
+  }
 
-  const isDev = Boolean(import.meta.env.DEV);
+  // 2. Authenticated users: strictly role-gated items
+  const items: NavItem[] = [];
 
-  const navItems: NavItem[] = [
-    { label: 'Overview', href: '/', active: location.pathname === '/' },
-    { label: 'Hospital Emergency', href: '/hospital', active: location.pathname.startsWith('/hospital') },
-    { label: 'Blood Bank', href: '/blood-bank', active: location.pathname === '/blood-bank' },
-    { label: 'Forecast', href: '/blood-bank/forecast', active: location.pathname === '/blood-bank/forecast' },
-    { label: 'Analytics', href: '/analytics', active: location.pathname === '/analytics' },
-    { label: 'Donor Portal', href: '/donor', active: location.pathname.startsWith('/donor') },
-    ...(user?.role === 'admin'
-      ? [{ label: 'Admin Console', href: '/admin', active: location.pathname.startsWith('/admin') }]
-      : []),
-    { label: 'Benchmark Metrics', href: '/research', active: location.pathname === '/research' },
-    ...(isDev
-      ? [{ label: 'Design Check', href: '/design-check', active: location.pathname === '/design-check' }]
-      : [])
-  ];
+  switch (role) {
+    case 'donor':
+      items.push({
+        label: 'Donor Hub',
+        href: '/donor',
+        active: currentPath.startsWith('/donor')
+      });
+      break;
 
-  const sidebarItems: SidebarRowItem[] = [
-    {
-      id: 'overview',
-      label: 'System Overview',
-      href: '/',
-      active: location.pathname === '/',
-      onClick: (e?: React.MouseEvent) => {
-        if (e) e.preventDefault();
-        navigate('/');
-      }
-    },
-    {
-      id: 'hospital',
-      label: 'Hospital Dispatch',
-      href: '/hospital',
-      badge: 'URGENT',
-      active: location.pathname.startsWith('/hospital'),
-      onClick: (e?: React.MouseEvent) => {
-        if (e) e.preventDefault();
-        navigate('/hospital');
-      }
-    },
-    {
-      id: 'blood-bank',
-      label: 'Blood Bank Inventory',
-      href: '/blood-bank',
-      active: location.pathname === '/blood-bank',
-      onClick: (e?: React.MouseEvent) => {
-        if (e) e.preventDefault();
-        navigate('/blood-bank');
-      }
-    },
-    {
-      id: 'forecast',
-      label: 'Demand Forecast',
-      href: '/blood-bank/forecast',
-      active: location.pathname === '/blood-bank/forecast',
-      onClick: (e?: React.MouseEvent) => {
-        if (e) e.preventDefault();
-        navigate('/blood-bank/forecast');
-      }
-    },
-    {
-      id: 'analytics',
-      label: 'Dispatch Analytics',
-      href: '/analytics',
-      active: location.pathname === '/analytics',
-      onClick: (e?: React.MouseEvent) => {
-        if (e) e.preventDefault();
-        navigate('/analytics');
-      }
-    },
-    {
-      id: 'donor',
-      label: 'Donor Alerts & Hub',
-      href: '/donor',
-      active: location.pathname.startsWith('/donor'),
-      onClick: (e?: React.MouseEvent) => {
-        if (e) e.preventDefault();
-        navigate('/donor');
-      }
-    },
-    ...(user?.role === 'admin'
-      ? [
+    case 'hospital':
+      items.push({
+        label: 'Hospital Dispatch',
+        href: '/hospital',
+        active: currentPath.startsWith('/hospital')
+      });
+      break;
+
+    case 'blood_bank':
+      items.push(
+        {
+          label: 'Blood Bank',
+          href: '/blood-bank',
+          active: currentPath === '/blood-bank'
+        },
+        {
+          label: 'Forecast',
+          href: '/blood-bank/forecast',
+          active: currentPath === '/blood-bank/forecast'
+        },
+        {
+          label: 'Analytics',
+          href: '/analytics',
+          active: currentPath === '/analytics'
+        }
+      );
+      break;
+
+    case 'admin':
+      items.push(
+        {
+          label: 'Admin Console',
+          href: '/admin',
+          active: currentPath.startsWith('/admin')
+        },
+        {
+          label: 'Hospital Dispatch',
+          href: '/hospital',
+          active: currentPath.startsWith('/hospital')
+        },
+        {
+          label: 'Forecast',
+          href: '/blood-bank/forecast',
+          active: currentPath === '/blood-bank/forecast'
+        },
+        {
+          label: 'Analytics',
+          href: '/analytics',
+          active: currentPath === '/analytics'
+        }
+      );
+      break;
+  }
+
+  // Common shared public/research items
+  items.push(
+    { label: 'Overview', href: '/', active: currentPath === '/' },
+    { label: 'Benchmark Metrics', href: '/research', active: currentPath === '/research' }
+  );
+
+  return items;
+}
+
+export function getRoleSidebarItems(
+  role: string | undefined,
+  isAuthenticated: boolean,
+  currentPath: string,
+  navigate: (href: string) => void
+): SidebarRowItem[] {
+  const navigateTo = (href: string) => (e?: React.MouseEvent) => {
+    if (e) e.preventDefault();
+    navigate(href);
+  };
+
+  const items: SidebarRowItem[] = [];
+
+  if (isAuthenticated && role) {
+    switch (role) {
+      case 'donor':
+        items.push({
+          id: 'donor',
+          label: 'Donor Alerts & Hub',
+          href: '/donor',
+          active: currentPath.startsWith('/donor'),
+          onClick: navigateTo('/donor')
+        });
+        break;
+
+      case 'hospital':
+        items.push({
+          id: 'hospital',
+          label: 'Hospital Dispatch',
+          href: '/hospital',
+          badge: 'URGENT',
+          active: currentPath.startsWith('/hospital'),
+          onClick: navigateTo('/hospital')
+        });
+        break;
+
+      case 'blood_bank':
+        items.push(
+          {
+            id: 'blood-bank',
+            label: 'Blood Bank Inventory',
+            href: '/blood-bank',
+            active: currentPath === '/blood-bank',
+            onClick: navigateTo('/blood-bank')
+          },
+          {
+            id: 'forecast',
+            label: 'Demand Forecast',
+            href: '/blood-bank/forecast',
+            active: currentPath === '/blood-bank/forecast',
+            onClick: navigateTo('/blood-bank/forecast')
+          },
+          {
+            id: 'analytics',
+            label: 'Dispatch Analytics',
+            href: '/analytics',
+            active: currentPath === '/analytics',
+            onClick: navigateTo('/analytics')
+          }
+        );
+        break;
+
+      case 'admin':
+        items.push(
           {
             id: 'admin',
             label: 'Admin Moderation',
             href: '/admin',
             badge: 'RBAC',
-            active: location.pathname.startsWith('/admin'),
-            onClick: (e?: React.MouseEvent) => {
-              if (e) e.preventDefault();
-              navigate('/admin');
-            }
+            active: currentPath.startsWith('/admin'),
+            onClick: navigateTo('/admin')
+          },
+          {
+            id: 'hospital',
+            label: 'Hospital Dispatch',
+            href: '/hospital',
+            badge: 'URGENT',
+            active: currentPath.startsWith('/hospital'),
+            onClick: navigateTo('/hospital')
+          },
+          {
+            id: 'forecast',
+            label: 'Demand Forecast',
+            href: '/blood-bank/forecast',
+            active: currentPath === '/blood-bank/forecast',
+            onClick: navigateTo('/blood-bank/forecast')
+          },
+          {
+            id: 'analytics',
+            label: 'Dispatch Analytics',
+            href: '/analytics',
+            active: currentPath === '/analytics',
+            onClick: navigateTo('/analytics')
           }
-        ]
-      : []),
+        );
+        break;
+    }
+  }
+
+  // Common public entries
+  items.push(
+    {
+      id: 'overview',
+      label: 'System Overview',
+      href: '/',
+      active: currentPath === '/',
+      onClick: navigateTo('/')
+    },
     {
       id: 'research',
       label: 'Benchmark Metrics',
       href: '/research',
-      active: location.pathname === '/research',
-      onClick: (e?: React.MouseEvent) => {
-        if (e) e.preventDefault();
-        navigate('/research');
-      }
-    },
-    ...(isDev
-      ? [
-          {
-            id: 'design-check',
-            label: 'Design Tokens Audit',
-            href: '/design-check',
-            badge: 'DEV',
-            active: location.pathname === '/design-check',
-            onClick: (e?: React.MouseEvent) => {
-              if (e) e.preventDefault();
-              navigate('/design-check');
-            }
-          }
-        ]
-      : [])
-  ];
+      active: currentPath === '/research',
+      onClick: navigateTo('/research')
+    }
+  );
 
-  const rightAction = isAuthenticated ? (
-    <div className="flex items-center gap-3">
-      <div className="hidden sm:flex items-center gap-2">
-        <span className="text-xs font-mono text-canvas-fg">
-          {user?.fullName || user?.email}
-        </span>
-        <Badge variant={user?.role === 'donor' ? 'info' : 'urgent'}>
-          {user?.role.toUpperCase()}
-        </Badge>
-      </div>
-      <Button variant="outline-sm" onClick={logout}>
-        Sign Out
-      </Button>
-    </div>
+  return items;
+}
+
+function AppContent(): React.ReactElement {
+  const location = useLocation();
+  const navigate = useNavigate();
+  const { user, isAuthenticated, logout } = useAuth();
+
+  const navItems = getRoleNavItems(user?.role, isAuthenticated, location.pathname);
+
+  const rightAction = isAuthenticated && user ? (
+    <UserProfileMenu user={user} onLogout={logout} onNavigate={(href) => navigate(href)} />
   ) : (
     <div className="flex items-center gap-2">
       <Button variant="outline-sm" onClick={() => navigate('/login')}>
@@ -194,13 +270,13 @@ function AppContent(): React.ReactElement {
           onNavigate={(href) => navigate(href)}
         />
       }
-      sidebarItems={sidebarItems}
     >
       <Suspense fallback={<LoadingFallback />}>
         <Routes>
           {/* Public / General Routes */}
           <Route path="/" element={<OverviewPage />} />
           <Route path="/research" element={<ResearchPage />} />
+          <Route path="/privacy" element={<PrivacyPolicyPage />} />
           <Route path="/login" element={<LoginPage />} />
           <Route path="/register/donor" element={<DonorRegisterPage />} />
           <Route path="/register/hospital" element={<HospitalRegisterPage />} />
@@ -288,9 +364,6 @@ function AppContent(): React.ReactElement {
               </RouteGuard>
             }
           />
-
-          {/* Dev-only route */}
-          {isDev && <Route path="/design-check" element={<DesignCheckPage />} />}
 
           {/* 404 Catch-All */}
           <Route path="*" element={<NotFoundPage />} />
