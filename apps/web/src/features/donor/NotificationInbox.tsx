@@ -37,9 +37,7 @@ export function NotificationInbox(): React.ReactElement {
   const handleMarkAsRead = async (id: string, e: React.MouseEvent) => {
     e.stopPropagation();
     try {
-      await apiFetch(`/api/v1/notifications/${id}/read`, {
-        method: 'PATCH'
-      });
+      await apiFetch(`/api/v1/notifications/${id}/read`, { method: 'PATCH' });
       setNotifications((prev) =>
         prev.map((n) => (n.id === id ? { ...n, readAt: new Date().toISOString() } : n))
       );
@@ -61,17 +59,13 @@ export function NotificationInbox(): React.ReactElement {
     fetchNotifications();
 
     const token = getAccessToken();
-    // Only connect SSE if EventSource is supported
     if (typeof EventSource !== 'undefined' && token) {
       try {
-        // Same-origin SSE endpoint through Vite dev proxy or Render
         const sseUrl = `/api/v1/notifications/stream?token=${encodeURIComponent(token)}`;
         const es = new EventSource(sseUrl, { withCredentials: true });
         eventSourceRef.current = es;
 
-        es.onopen = () => {
-          setStreamActive(true);
-        };
+        es.onopen = () => { setStreamActive(true); };
 
         es.addEventListener('notification', (event) => {
           try {
@@ -85,27 +79,20 @@ export function NotificationInbox(): React.ReactElement {
         es.onerror = () => {
           setStreamActive(false);
           es.close();
-          // Fall back to polling every 15s when SSE is interrupted
           if (!pollTimerRef.current) {
             pollTimerRef.current = setInterval(fetchNotifications, 15000);
           }
         };
       } catch {
-        // Fall back to polling
         pollTimerRef.current = setInterval(fetchNotifications, 15000);
       }
     } else {
-      // Polling fallback
       pollTimerRef.current = setInterval(fetchNotifications, 15000);
     }
 
     return () => {
-      if (eventSourceRef.current) {
-        eventSourceRef.current.close();
-      }
-      if (pollTimerRef.current) {
-        clearInterval(pollTimerRef.current);
-      }
+      if (eventSourceRef.current) { eventSourceRef.current.close(); }
+      if (pollTimerRef.current) { clearInterval(pollTimerRef.current); }
     };
   }, [fetchNotifications]);
 
@@ -147,8 +134,6 @@ export function NotificationInbox(): React.ReactElement {
       const registration = await navigator.serviceWorker.register('/sw.js');
       await navigator.serviceWorker.ready;
 
-      // In research prototype, generate a standard subscription
-      // Dummy application server key for test compatibility or raw subscription
       let subscription = await registration.pushManager.getSubscription();
       if (!subscription) {
         try {
@@ -174,7 +159,7 @@ export function NotificationInbox(): React.ReactElement {
         })
       });
 
-      setStatusNotice('Web Push notifications enabled for emergency alerts.');
+      setStatusNotice('Web Push enabled for emergency alerts.');
     } catch (err) {
       setStatusNotice(err instanceof Error ? err.message : 'Push opt-in could not be completed.');
     } finally {
@@ -187,45 +172,44 @@ export function NotificationInbox(): React.ReactElement {
   return (
     <Card>
       <CardHeader>
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+        <div className="flex items-start justify-between gap-3">
           <div>
             <div className="flex items-center gap-2">
               <Eyebrow variant={unreadCount > 0 ? 'sunset' : 'breeze'} size="sm">
                 DISPATCH INBOX
               </Eyebrow>
+              {/* Stream indicator pill */}
               <span
                 data-testid="stream-status"
-                className={`text-[10px] font-mono px-2 py-0.5 rounded-full border ${
+                className={`text-[10px] font-mono px-1.5 py-0.5 rounded border ${
                   streamActive
-                    ? 'border-emerald-500/30 text-emerald-400 bg-emerald-500/10'
-                    : 'border-canvas-subtle text-canvas-muted bg-canvas-subtle/10'
+                    ? 'border-emerald-500/30 text-emerald-400 bg-emerald-500/8'
+                    : 'border-[#212327] text-[#7d8187] bg-[#0e0f11]'
                 }`}
               >
-                {streamActive ? 'LIVE SSE' : 'POLLING'}
+                {streamActive ? 'Live' : 'Polling'}
               </span>
             </div>
-            <CardTitle>Emergency Notifications & Dispatch Alerts</CardTitle>
+            <CardTitle className="mt-0.5">Emergency Notifications</CardTitle>
           </div>
 
           {unreadCount > 0 && (
             <Badge variant="urgent" dot>
-              {unreadCount} UNREAD
+              {unreadCount} unread
             </Badge>
           )}
         </div>
         <CardDescription>
-          Real-time alerts broadcast when a hospital matches your blood group and geographic proximity radius.
+          Real-time alerts when a hospital matches your blood group and proximity radius.
         </CardDescription>
       </CardHeader>
       <CardContent className="space-y-4">
-        {/* Push Notification Opt-in Card */}
+        {/* Push opt-in prompt */}
         {pushStatus === 'prompt' && (
-          <div className="p-3 bg-canvas-subtle/10 border border-canvas-subtle/30 rounded-lg flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-3 rounded-lg bg-[#0e0f11] border border-[#212327] text-xs">
             <div>
-              <div className="font-medium text-canvas-fg">Enable Device Push Notifications</div>
-              <p className="text-canvas-muted text-[11px]">
-                Receive instant alerts on your lock screen even when RaktSetu is in the background.
-              </p>
+              <p className="font-medium text-[#dadbdf]">Enable push notifications</p>
+              <p className="text-[#7d8187] mt-0.5">Receive lock-screen alerts even when the app is in the background.</p>
             </div>
             <Button
               type="button"
@@ -234,51 +218,48 @@ export function NotificationInbox(): React.ReactElement {
               isLoading={isPushLoading}
               className="shrink-0"
             >
-              Enable Web Push
+              Enable
             </Button>
           </div>
         )}
 
         {statusNotice && (
-          <div
-            role="status"
-            className="p-3 bg-canvas-subtle/20 border border-canvas-subtle/40 rounded-lg text-xs font-mono text-breeze-glow"
-          >
+          <div role="status" className="p-3 rounded-lg bg-[#a0c3ec]/8 border border-[#a0c3ec]/30 text-xs font-mono text-[#a0c3ec]">
             {statusNotice}
           </div>
         )}
 
-        {/* Notifications List */}
+        {/* Notification list */}
         {isLoading ? (
-          <div className="space-y-3 p-2">
-            <Skeleton variant="rect" className="h-24" />
-            <Skeleton variant="rect" className="h-24" />
+          <div className="space-y-3">
+            <Skeleton variant="rect" className="h-[72px]" />
+            <Skeleton variant="rect" className="h-[72px]" />
           </div>
         ) : notifications.length === 0 ? (
           <EmptyState
-            title="No Dispatch Notifications"
-            description="You have no active emergency alerts. When a matching hospital creates an urgent blood request, it will appear here."
+            title="No active alerts"
+            description="When a nearby hospital creates an urgent blood request matching your profile, it will appear here."
           />
         ) : (
-          <div className="space-y-3">
+          <div className="space-y-2">
             {notifications.map((item) => {
-              const isUrgent =
-                item.payload?.urgency === 'critical' || item.payload?.urgency === 'urgent';
+              const isUrgent = item.payload?.urgency === 'critical' || item.payload?.urgency === 'urgent';
               const isUnread = !item.readAt;
 
               return (
                 <div
                   key={item.id}
-                  className={`p-4 rounded-lg border transition-colors flex flex-col sm:flex-row sm:items-center justify-between gap-4 ${
+                  className={`rounded-lg border transition-colors ${
                     isUrgent
-                      ? 'border-sunset-edge/40 bg-sunset-edge/10 text-sunset-glow'
+                      ? 'border-[#ff7a17]/30 bg-[#ff7a17]/5'
                       : isUnread
-                      ? 'border-canvas-subtle bg-canvas-card text-canvas-fg'
-                      : 'border-canvas-subtle/40 bg-canvas-card/40 text-canvas-muted'
+                      ? 'border-[#2a2d34] bg-[#1a1c20]'
+                      : 'border-[#1a1c20] bg-[#131417]'
                   }`}
                 >
+                  {/* Top row: title + badges */}
                   <div
-                    className="space-y-1 cursor-pointer flex-1"
+                    className="flex items-start justify-between gap-3 px-4 pt-3.5 pb-2 cursor-pointer"
                     onClick={() => handleOpenAlert(item)}
                     onKeyDown={(e) => {
                       if (e.key === 'Enter' || e.key === ' ') {
@@ -290,43 +271,48 @@ export function NotificationInbox(): React.ReactElement {
                     role="link"
                     aria-label={`View Emergency ${item.payload?.bloodGroup || ''} Blood Request`}
                   >
-                    <div className="flex items-center gap-2">
-                      <span className="font-medium text-canvas-fg text-sm">
+                    <div className="flex items-center gap-2 flex-wrap">
+                      {/* Unread dot */}
+                      {isUnread && (
+                        <span className="w-1.5 h-1.5 rounded-full bg-[#ff7a17] shrink-0 mt-1" aria-hidden="true" />
+                      )}
+                      <span className={`text-sm font-medium ${isUrgent ? 'text-[#ffc285]' : 'text-[#dadbdf]'}`}>
                         Emergency {item.payload?.bloodGroup || ''} Blood Request
                       </span>
-                      {isUrgent && <Badge variant="urgent">CRITICAL NEED</Badge>}
-                      {isUnread && <span className="w-1.5 h-1.5 rounded-full bg-sunset-glow" />}
-                    </div>
-                    <div className="text-xs font-mono flex items-center gap-3">
-                      <span>
-                        Approx. ~{item.payload?.approximateDistanceKm ?? 3} km away
-                      </span>
-                      <span>·</span>
-                      <span>{new Date(item.createdAt).toLocaleTimeString()}</span>
-                      {item.payload?.units && <span>· {item.payload.units} unit(s) needed</span>}
+                      {isUrgent && <Badge variant="urgent">Critical</Badge>}
                     </div>
                   </div>
 
-                  <div className="flex items-center gap-2 shrink-0">
-                    {isUnread && (
-                      <Button
-                        type="button"
-                        variant="outline-sm"
-                        onClick={(e) => handleMarkAsRead(item.id, e)}
-                      >
-                        Mark Read
-                      </Button>
-                    )}
-                    {item.payload?.requestId && (
-                      <Button
-                        type="button"
-                        variant="primary"
-                        onClick={() => handleOpenAlert(item)}
-                        className="text-xs py-1 px-3"
-                      >
-                        Respond
-                      </Button>
-                    )}
+                  {/* Meta row + actions */}
+                  <div className="flex items-center justify-between gap-3 px-4 pb-3.5">
+                    <div className="flex items-center gap-3 text-xs font-mono text-[#7d8187]">
+                      <span>~{item.payload?.approximateDistanceKm ?? 3} km</span>
+                      <span>·</span>
+                      <span>{new Date(item.createdAt).toLocaleTimeString()}</span>
+                      {item.payload?.units && <><span>·</span><span>{item.payload.units} unit(s)</span></>}
+                    </div>
+
+                    <div className="flex items-center gap-2 shrink-0">
+                      {isUnread && (
+                        <Button
+                          type="button"
+                          variant="outline-sm"
+                          onClick={(e) => handleMarkAsRead(item.id, e)}
+                        >
+                          Mark read
+                        </Button>
+                      )}
+                      {item.payload?.requestId && (
+                        <Button
+                          type="button"
+                          variant="primary"
+                          onClick={() => handleOpenAlert(item)}
+                          className="text-xs py-1 px-3"
+                        >
+                          Respond
+                        </Button>
+                      )}
+                    </div>
                   </div>
                 </div>
               );

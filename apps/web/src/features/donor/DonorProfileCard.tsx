@@ -59,7 +59,7 @@ export function DonorProfileCard({ profile, onProfileUpdated }: DonorProfileCard
       {successToast && (
         <div className="absolute top-4 right-4 z-20">
           <Toast
-            title="Profile Updated"
+            title="Profile updated"
             description="Your donor profile details have been saved."
             variant="info"
             onDismiss={() => setSuccessToast(false)}
@@ -68,40 +68,23 @@ export function DonorProfileCard({ profile, onProfileUpdated }: DonorProfileCard
       )}
 
       <CardHeader>
-        <Eyebrow variant="breeze" size="sm">
-          VOLUNTEER IDENTITY
-        </Eyebrow>
-        <CardTitle>Donor Medical & Contact Profile</CardTitle>
+        <Eyebrow variant="breeze" size="sm">DONOR PROFILE</Eyebrow>
+        <CardTitle className="mt-0.5">Medical &amp; Contact Details</CardTitle>
         <CardDescription>
-          Deterministic matching relies on accurate weight and blood group data. Biological fields are immutable after verification.
+          Biological fields are immutable after verification. Only name, phone, and weight can be updated.
         </CardDescription>
       </CardHeader>
       <CardContent>
         <form onSubmit={handleSubmit(onSubmit)} className="space-y-4" noValidate>
-          {/* Static Immutable Clinical Facts */}
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 p-3 bg-canvas-subtle/10 border border-canvas-subtle/30 rounded-lg text-xs">
-            <div>
-              <span className="text-canvas-muted block uppercase tracking-wider font-mono text-[10px]">
-                Blood Group
-              </span>
-              <span className="font-semibold text-canvas-fg text-base">{profile.bloodGroup}</span>
-            </div>
-            <div>
-              <span className="text-canvas-muted block uppercase tracking-wider font-mono text-[10px]">
-                Biological Sex
-              </span>
-              <span className="text-canvas-fg text-sm capitalize">{profile.sex}</span>
-            </div>
-            <div>
-              <span className="text-canvas-muted block uppercase tracking-wider font-mono text-[10px]">
-                Date of Birth
-              </span>
-              <span className="text-canvas-fg text-sm">{profile.dateOfBirth}</span>
-            </div>
+          {/* Immutable clinical facts */}
+          <div className="grid grid-cols-3 gap-px bg-[#212327] rounded-lg overflow-hidden">
+            <ImmutableCell label="Blood Group" value={profile.bloodGroup} accent />
+            <ImmutableCell label="Biological Sex" value={profile.sex} capitalize />
+            <ImmutableCell label="Date of Birth" value={profile.dateOfBirth} />
           </div>
 
           <TextInput
-            label="Full Legal Name"
+            label="Full legal name"
             autoComplete="name"
             error={errors.fullName?.message}
             required
@@ -109,7 +92,7 @@ export function DonorProfileCard({ profile, onProfileUpdated }: DonorProfileCard
           />
 
           <TextInput
-            label="Contact Phone Number (E.164)"
+            label="Contact phone (E.164)"
             type="tel"
             autoComplete="tel"
             error={errors.phone?.message}
@@ -118,7 +101,7 @@ export function DonorProfileCard({ profile, onProfileUpdated }: DonorProfileCard
           />
 
           <TextInput
-            label="Body Weight (kg)"
+            label="Body weight (kg)"
             type="number"
             error={errors.weightKg?.message}
             required
@@ -126,21 +109,39 @@ export function DonorProfileCard({ profile, onProfileUpdated }: DonorProfileCard
           />
 
           {errorMessage && (
-            <div
-              role="alert"
-              className="p-3 bg-sunset-edge/10 border border-sunset-edge/40 rounded-lg text-xs font-mono text-sunset-glow"
-            >
+            <div role="alert" className="p-3 rounded-lg bg-[#ff7a17]/8 border border-[#ff7a17]/30 text-xs font-mono text-[#ffc285]">
               {errorMessage}
             </div>
           )}
 
-          <div className="flex justify-end pt-2">
+          <div className="flex justify-end pt-1">
             <Button type="submit" variant="primary" isLoading={isSubmitting}>
-              Save Profile Changes
+              Save Changes
             </Button>
           </div>
         </form>
       </CardContent>
     </Card>
+  );
+}
+
+function ImmutableCell({
+  label,
+  value,
+  accent,
+  capitalize,
+}: {
+  label: string;
+  value: string;
+  accent?: boolean;
+  capitalize?: boolean;
+}) {
+  return (
+    <div className="bg-[#0e0f11] px-3 py-2.5">
+      <span className="block font-mono uppercase text-[10px] tracking-widest text-[#7d8187] mb-0.5">{label}</span>
+      <span className={`text-sm font-semibold ${accent ? 'text-[#ffc285]' : 'text-[#dadbdf]'} ${capitalize ? 'capitalize' : ''}`}>
+        {value}
+      </span>
+    </div>
   );
 }

@@ -75,7 +75,7 @@ export function LocationConsentCard({
     setStatusMessage(null);
 
     if (!consentGiven) {
-      setErrorMessage('Explicit user consent is strictly required to store geospatial coordinates.');
+      setErrorMessage('Explicit consent is required before storing location data.');
       return;
     }
 
@@ -108,7 +108,7 @@ export function LocationConsentCard({
         lng: Number(longitude),
         updatedAt: res.locationUpdatedAt
       });
-      setStatusMessage('Geospatial location saved with explicit consent.');
+      setStatusMessage('Location saved with explicit consent.');
       if (onLocationSaved) {
         onLocationSaved();
       }
@@ -122,45 +122,38 @@ export function LocationConsentCard({
   return (
     <Card className="relative">
       <CardHeader>
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+        <div className="flex items-start justify-between gap-3">
           <div>
-            <Eyebrow variant="breeze" size="sm">
-              GEOSPATIAL PRIVACY BOUNDARY
-            </Eyebrow>
-            <CardTitle>Location Consent & Proximity Routing</CardTitle>
+            <Eyebrow variant="breeze" size="sm">SPATIAL PRIVACY</Eyebrow>
+            <CardTitle className="mt-0.5">Location &amp; Proximity Routing</CardTitle>
           </div>
           <Badge variant={savedCoarseCenter ? 'success' : 'neutral'}>
-            {savedCoarseCenter ? 'LOCATION CONFIGURED' : 'NO LOCATION SET'}
+            {savedCoarseCenter ? 'Set' : 'Not Set'}
           </Badge>
         </div>
         <CardDescription>
-          RaktSetu enforces strict spatial privacy. We disclose exactly what is stored, why it is stored, and guarantee your precise address is never broadcast.
+          RaktSetu stores only your approximate coordinates for proximity matching. Your exact address is never disclosed.
         </CardDescription>
       </CardHeader>
-      <CardContent className="space-y-6">
-        {/* Transparent Disclosure Card */}
-        <div className="p-4 bg-canvas-subtle/10 border border-canvas-subtle/30 rounded-lg space-y-2 text-xs">
-          <div className="font-mono uppercase text-canvas-fg text-[11px] tracking-wider">
-            Transparency Disclosure & Consent Notice
-          </div>
-          <p className="text-canvas-muted">
-            <strong className="text-canvas-fg font-normal">What is stored:</strong> A single geographic point (latitude and longitude) stored as a PostGIS geography in the secure database.
+      <CardContent className="space-y-5">
+        {/* Disclosure notice */}
+        <div className="flex items-start justify-between gap-3 p-3 rounded-lg bg-[#0e0f11] border border-[#212327] text-xs">
+          <p className="text-[#7d8187] leading-relaxed">
+            Your coordinates are used strictly to calculate proximity bands for urgent hospital requests. They are never shared with hospitals, patients, or third parties.
           </p>
-          <p className="text-canvas-muted">
-            <strong className="text-canvas-fg font-normal">Why it is stored:</strong> To calculate approximate travel distance bands (e.g. ~3 km away) when a nearby hospital issues a critical blood request.
-          </p>
-          <p className="text-canvas-muted">
-            <strong className="text-canvas-fg font-normal">Who can see it:</strong> Nobody. Exact coordinates are NEVER shared with hospitals, patients, or other donors. Only approximate distance bands are shown.
-          </p>
+          <a href="/privacy" className="text-[#a0c3ec] hover:underline text-[11px] font-mono shrink-0 mt-0.5">
+            Policy →
+          </a>
         </div>
 
-        {/* Location Form */}
+        {/* Location form */}
         <form onSubmit={handleSubmit} className="space-y-4" noValidate>
-          <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
+          {/* GPS acquisition row */}
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div>
-              <div className="text-sm font-medium text-canvas-fg">Coordinate Acquisition</div>
-              <p className="text-xs text-canvas-muted">
-                Use your device GPS or enter manual coordinates below. Geolocation is never triggered automatically.
+              <p className="text-sm font-medium text-[#dadbdf]">Coordinate Acquisition</p>
+              <p className="text-xs text-[#7d8187] mt-0.5">
+                Use your device GPS or enter coordinates manually. Never auto-triggered.
               </p>
             </div>
             <Button
@@ -170,13 +163,14 @@ export function LocationConsentCard({
               isLoading={isGpsLoading}
               className="shrink-0"
             >
-              Acquire via Device GPS
+              Use Device GPS
             </Button>
           </div>
 
+          {/* Coordinate inputs */}
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <TextInput
-              label="Latitude (-90 to 90)"
+              label="Latitude (−90 to 90)"
               type="number"
               step="any"
               value={latitude}
@@ -184,7 +178,7 @@ export function LocationConsentCard({
               required
             />
             <TextInput
-              label="Longitude (-180 to 180)"
+              label="Longitude (−180 to 180)"
               type="number"
               step="any"
               value={longitude}
@@ -193,93 +187,87 @@ export function LocationConsentCard({
             />
           </div>
 
-          {/* Explicit Consent Checkbox */}
-          <div className="flex items-start gap-3 p-3 bg-canvas-subtle/10 border border-canvas-subtle/30 rounded-lg">
+          {/* Consent checkbox */}
+          <label
+            htmlFor="location-consent-checkbox"
+            className="flex items-start gap-3 p-3 rounded-lg border border-[#212327] bg-[#0e0f11] cursor-pointer select-none group"
+          >
             <input
               id="location-consent-checkbox"
               type="checkbox"
               checked={consentGiven}
               onChange={(e) => setConsentGiven(e.target.checked)}
-              className="mt-0.5 h-5 w-5 rounded border-canvas-subtle bg-canvas-card text-canvas-fg focus:ring-2 focus:ring-canvas-fg"
+              className="mt-0.5 h-4 w-4 rounded border-[#2a2d34] bg-[#131417] accent-[#dadbdf] cursor-pointer"
             />
-            <label htmlFor="location-consent-checkbox" className="text-xs text-canvas-fg cursor-pointer select-none">
-              I give explicit, informed consent for RaktSetu to store my approximate coordinates for emergency dispatch matching. I understand my exact location is never publicly disclosed.
-            </label>
-          </div>
+            <span className="text-xs text-[#dadbdf] leading-relaxed">
+              I give explicit, informed consent for RaktSetu to store my approximate coordinates for emergency dispatch matching. My precise location is never publicly disclosed.
+            </span>
+          </label>
 
+          {/* Status / error banners */}
           {errorMessage && (
-            <div
-              role="alert"
-              className="p-3 bg-sunset-edge/10 border border-sunset-edge/40 rounded-lg text-xs font-mono text-sunset-glow"
-            >
+            <div role="alert" className="p-3 rounded-lg bg-[#ff7a17]/8 border border-[#ff7a17]/30 text-xs font-mono text-[#ffc285]">
               {errorMessage}
             </div>
           )}
-
           {statusMessage && (
-            <div
-              role="status"
-              className="p-3 bg-canvas-subtle/20 border border-canvas-subtle/40 rounded-lg text-xs font-mono text-breeze-glow"
-            >
+            <div role="status" className="p-3 rounded-lg bg-[#a0c3ec]/8 border border-[#a0c3ec]/30 text-xs font-mono text-[#a0c3ec]">
               {statusMessage}
             </div>
           )}
 
-          <div className="flex justify-end pt-2">
+          <div className="flex justify-end pt-1">
             <Button
               type="submit"
               variant="primary"
               isLoading={isSubmitting}
               disabled={!consentGiven}
             >
-              Save Location with Explicit Consent
+              Save Location
             </Button>
           </div>
         </form>
 
-        {/* Coarse Map Circle Display (Saved Location Only) */}
+        {/* Saved location preview */}
         {savedCoarseCenter && (
-          <div className="pt-4 border-t border-canvas-subtle/20 space-y-3">
+          <div className="pt-4 border-t border-[#212327] space-y-3">
             <div className="flex items-center justify-between">
               <div>
-                <Eyebrow size="sm">PRIVACY RADIUS VISUALIZATION</Eyebrow>
-                <div className="text-sm font-medium text-canvas-fg">Coarse Coverage Area</div>
+                <Eyebrow size="sm">PRIVACY RADIUS</Eyebrow>
+                <p className="text-sm font-medium text-[#dadbdf] mt-0.5">Coarse Coverage Area</p>
               </div>
-              <span className="text-[11px] font-mono text-canvas-muted">
+              <span className="text-[11px] font-mono text-[#7d8187]">
                 Updated {new Date(savedCoarseCenter.updatedAt).toLocaleTimeString()}
               </span>
             </div>
 
-            {/* Coarse Privacy Circle Display */}
+            {/* Visual privacy circle */}
             <div
               data-testid="coarse-circle-view"
-              className="h-48 w-full bg-canvas-card rounded-lg border border-canvas-subtle relative flex items-center justify-center overflow-hidden"
+              className="h-44 w-full bg-[#0e0f11] rounded-lg border border-[#212327] relative flex items-center justify-center overflow-hidden"
               aria-label="Coarse approximate location circle without pinpoint marker"
             >
-              {/* Privacy grid background */}
+              {/* Dot grid background */}
               <div
-                className="absolute inset-0 opacity-15"
+                className="absolute inset-0 opacity-10"
                 style={{
-                  backgroundImage:
-                    'radial-gradient(circle, rgba(255,255,255,0.2) 1px, transparent 1px)',
-                  backgroundSize: '16px 16px'
+                  backgroundImage: 'radial-gradient(circle, rgba(255,255,255,0.25) 1px, transparent 1px)',
+                  backgroundSize: '18px 18px'
                 }}
               />
 
-              {/* Coarse approximate circle - NO pinpoint marker */}
+              {/* Privacy rings */}
               <div className="relative flex items-center justify-center">
-                {/* 3 km Outer Coarse Ring */}
-                <div className="w-36 h-36 rounded-full border border-breeze-edge/40 bg-breeze-edge/5 animate-pulse flex items-center justify-center">
-                  {/* 1.5 km Inner Ring */}
-                  <div className="w-20 h-20 rounded-full border border-dashed border-breeze-edge/60 bg-breeze-edge/10 flex items-center justify-center">
-                    <span className="font-mono text-[10px] text-breeze-glow font-medium">~2.5 km</span>
+                <div className="w-32 h-32 rounded-full border border-[#a0c3ec]/30 bg-[#a0c3ec]/4 animate-pulse flex items-center justify-center">
+                  <div className="w-18 h-18 rounded-full border border-dashed border-[#a0c3ec]/50 bg-[#a0c3ec]/8 flex items-center justify-center">
+                    <span className="font-mono text-[10px] text-[#a0c3ec] font-medium">~2.5 km</span>
                   </div>
                 </div>
               </div>
 
-              {/* Privacy reassurance badge */}
-              <div className="absolute bottom-2 left-2 right-2 text-center text-[10px] font-mono text-canvas-muted bg-canvas-base/80 py-1 px-2 rounded border border-canvas-subtle/30">
-                Coarse radius representation. Precise coordinates are obfuscated to protect donor residential privacy.
+              {/* Privacy note */}
+              <div className="absolute bottom-2 inset-x-2 text-center text-[10px] font-mono text-[#7d8187] bg-[#0e0f11]/90 py-1 px-2 rounded border border-[#212327]">
+                Coarse radius only. Precise coordinates are obfuscated.
               </div>
             </div>
           </div>

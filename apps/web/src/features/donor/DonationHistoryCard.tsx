@@ -3,7 +3,6 @@ import { apiFetch } from '../../lib/api/index.js';
 import type { DonationHistoryItem } from './donor-types.js';
 import { Card, CardHeader, CardTitle, CardDescription, CardContent } from '../../components/ui/Card.js';
 import { Eyebrow } from '../../components/ui/Eyebrow.js';
-import { DataTable, type Column } from '../../components/ui/DataTable.js';
 import { EmptyState } from '../../components/ui/EmptyState.js';
 import { Skeleton } from '../../components/ui/Skeleton.js';
 
@@ -33,67 +32,68 @@ export function DonationHistoryCard(): React.ReactElement {
       }
     }
     loadDonations();
-    return () => {
-      isMounted = false;
-    };
+    return () => { isMounted = false; };
   }, []);
-
-  const columns: Column<DonationHistoryItem>[] = [
-    {
-      key: 'donatedAt',
-      header: 'DATE',
-      className: 'font-mono text-xs',
-      render: (item) => new Date(item.donatedAt).toLocaleDateString()
-    },
-    {
-      key: 'bloodBankName',
-      header: 'BLOOD BANK / FACILITY',
-      render: (item) => <span className="font-medium text-canvas-fg">{item.bloodBankName}</span>
-    },
-    {
-      key: 'units',
-      header: 'UNITS',
-      align: 'right',
-      className: 'font-mono text-xs text-right',
-      render: (item) => `${item.units} unit(s)`
-    }
-  ];
 
   return (
     <Card>
       <CardHeader>
-        <Eyebrow size="sm">AUDIT TRAIL</Eyebrow>
-        <CardTitle>Verified Whole Blood & Apheresis History</CardTitle>
+        <Eyebrow size="sm">DONATION HISTORY</Eyebrow>
+        <CardTitle className="mt-0.5">Verified Donation Record</CardTitle>
         <CardDescription>
-          Recorded donations officially verified by licensed regional blood banks. Each completed donation resets your statutory 90-day cooldown counter.
+          Donations officially verified by licensed regional blood banks. Each completed donation resets your 90-day cooldown.
         </CardDescription>
       </CardHeader>
       <CardContent>
         {isLoading ? (
-          <div className="space-y-2 p-2">
+          <div className="space-y-2">
             <Skeleton variant="text" className="w-full h-8" />
             <Skeleton variant="text" className="w-full h-8" />
             <Skeleton variant="text" className="w-full h-8" />
           </div>
         ) : errorMessage ? (
-          <div
-            role="alert"
-            className="p-3 bg-sunset-edge/10 border border-sunset-edge/40 rounded-lg text-xs font-mono text-sunset-glow"
-          >
+          <div role="alert" className="p-3 rounded-lg bg-[#ff7a17]/8 border border-[#ff7a17]/30 text-xs font-mono text-[#ffc285]">
             {errorMessage}
           </div>
         ) : donations.length === 0 ? (
           <EmptyState
-            title="No Verified Donations Recorded"
-            description="Your donation record is currently empty. Once a transfusion center logs your successful donation, it will appear here."
+            title="No donations recorded"
+            description="Once a transfusion center logs your successful donation, it will appear here."
           />
         ) : (
-          <DataTable
-            data={donations}
-            columns={columns}
-            keyExtractor={(item) => item.id}
-            emptyMessage="No verified volunteer blood donations recorded."
-          />
+          /* Clean custom table — avoids DataTable's generic styling */
+          <div className="overflow-x-auto -mx-1">
+            <table className="w-full text-xs">
+              <thead>
+                <tr className="border-b border-[#212327]">
+                  <th className="text-left font-mono uppercase tracking-widest text-[10px] text-[#7d8187] pb-2 pr-4">Date</th>
+                  <th className="text-left font-mono uppercase tracking-widest text-[10px] text-[#7d8187] pb-2 pr-4">Facility</th>
+                  <th className="text-right font-mono uppercase tracking-widest text-[10px] text-[#7d8187] pb-2">Units</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-[#1a1c20]">
+                {donations.map((item) => (
+                  <tr key={item.id} className="group">
+                    <td className="py-2.5 pr-4 font-mono text-[#7d8187] whitespace-nowrap">
+                      {new Date(item.donatedAt).toLocaleDateString()}
+                    </td>
+                    <td className="py-2.5 pr-4 font-medium text-[#dadbdf]">{item.bloodBankName}</td>
+                    <td className="py-2.5 text-right font-mono text-[#7d8187]">{item.units}</td>
+                  </tr>
+                ))}
+              </tbody>
+              <tfoot>
+                <tr className="border-t border-[#212327]">
+                  <td colSpan={2} className="pt-2.5 text-[10px] font-mono uppercase tracking-widest text-[#7d8187]">
+                    Total donations
+                  </td>
+                  <td className="pt-2.5 text-right font-mono text-[#dadbdf] font-semibold">
+                    {donations.reduce((sum, d) => sum + d.units, 0)}
+                  </td>
+                </tr>
+              </tfoot>
+            </table>
+          </div>
         )}
       </CardContent>
     </Card>

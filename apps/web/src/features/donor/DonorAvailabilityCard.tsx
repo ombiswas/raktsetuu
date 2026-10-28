@@ -82,72 +82,71 @@ export function DonorAvailabilityCard({
   return (
     <Card>
       <CardHeader>
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+        <div className="flex items-start justify-between gap-3">
           <div>
             <Eyebrow variant={isAvailable ? 'breeze' : 'sunset'} size="sm">
               DISPATCH READINESS
             </Eyebrow>
-            <CardTitle>Availability & Statutory Cooldown</CardTitle>
+            <CardTitle className="mt-0.5">Availability &amp; Cooldown</CardTitle>
           </div>
           <Badge variant={isAvailable ? 'success' : 'neutral'} dot>
-            {isAvailable ? 'READY FOR DISPATCH' : 'DISPATCH PAUSED'}
+            {isAvailable ? 'Active' : 'Paused'}
           </Badge>
         </div>
         <CardDescription>
-          When active, the priority engine includes you in candidate runs. You may pause availability or schedule automatic resumption.
+          When active, the priority engine includes you in candidate runs. Pause or schedule a reactivation time below.
         </CardDescription>
       </CardHeader>
       <CardContent className="space-y-4">
-        {/* Clinical Eligibility Banner */}
-        <div className="p-3 bg-canvas-subtle/10 border border-canvas-subtle/30 rounded-lg text-xs flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+        {/* Eligibility row */}
+        <div className="flex items-center justify-between gap-3 p-3 rounded-lg bg-[#0e0f11] border border-[#212327] text-xs">
           <div>
-            <span className="text-canvas-muted block font-mono uppercase text-[10px]">
-              Statutory Donation Interval
+            <span className="block font-mono uppercase text-[10px] tracking-widest text-[#7d8187] mb-0.5">
+              Donation Interval
             </span>
-            <span className="font-medium text-canvas-fg">
+            <span className="font-medium text-[#dadbdf]">
               {isEligibleNow
-                ? 'Statutory 90-day cooldown satisfied. Clinically eligible.'
-                : `Next statutory eligibility: ${new Date(profile.eligibleAfter!).toLocaleDateString()}`}
+                ? '90-day cooldown satisfied — clinically eligible'
+                : `Next eligible: ${new Date(profile.eligibleAfter!).toLocaleDateString()}`}
             </span>
           </div>
           <Badge variant={isEligibleNow ? 'success' : 'urgent'}>
-            {isEligibleNow ? 'ELIGIBLE' : 'IN COOLDOWN'}
+            {isEligibleNow ? 'Eligible' : 'Cooldown'}
           </Badge>
         </div>
 
-        {/* Toggle Controls */}
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pt-2">
+        {/* Toggle row */}
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div>
-            <div className="text-sm font-medium text-canvas-fg">
-              {isAvailable ? 'Current Status: Accepting Dispatch Requests' : 'Current Status: Paused'}
-            </div>
-            <p className="text-xs text-canvas-muted">
+            <p className="text-sm font-medium text-[#dadbdf]">
+              {isAvailable ? 'Accepting emergency dispatches' : 'Dispatch paused'}
+            </p>
+            <p className="text-xs text-[#7d8187] mt-0.5">
               {isAvailable
-                ? 'You will receive emergency alerts when matching patients need blood.'
-                : 'You will not be notified until you reactivate or your scheduled resume time arrives.'}
+                ? 'You will be notified when a matching request is created nearby.'
+                : 'You will not receive alerts until reactivated.'}
             </p>
           </div>
-
           <Button
             type="button"
             variant={isAvailable ? 'primary' : 'outline'}
             onClick={() => handleToggle(!isAvailable)}
             isLoading={isUpdating}
           >
-            {isAvailable ? 'Pause Availability' : 'Activate Dispatch'}
+            {isAvailable ? 'Pause' : 'Activate'}
           </Button>
         </div>
 
-        {/* Scheduled Availability Option */}
+        {/* Scheduled reactivation */}
         {!isAvailable && (
-          <div className="pt-3 border-t border-canvas-subtle/20 space-y-3">
-            <div className="text-xs text-canvas-muted">
-              Optionally set a scheduled date and time when your availability will automatically reactivate:
-            </div>
+          <div className="pt-3 border-t border-[#212327] space-y-3">
+            <p className="text-xs text-[#7d8187]">
+              Schedule an automatic reactivation date:
+            </p>
             <div className="flex flex-col sm:flex-row gap-3 items-end">
               <div className="flex-1">
                 <TextInput
-                  label="Available From (Scheduled Reactivation)"
+                  label="Reactivate at"
                   type="datetime-local"
                   value={availableFrom}
                   onChange={(e) => setAvailableFrom(e.target.value)}
@@ -160,17 +159,14 @@ export function DonorAvailabilityCard({
                 isLoading={isUpdating}
                 disabled={!availableFrom}
               >
-                Schedule Reactivation
+                Save Schedule
               </Button>
             </div>
           </div>
         )}
 
         {errorMessage && (
-          <div
-            role="alert"
-            className="p-3 bg-sunset-edge/10 border border-sunset-edge/40 rounded-lg text-xs font-mono text-sunset-glow"
-          >
+          <div role="alert" className="p-3 rounded-lg bg-[#ff7a17]/8 border border-[#ff7a17]/30 text-xs font-mono text-[#ffc285]">
             {errorMessage}
           </div>
         )}
