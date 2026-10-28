@@ -65,9 +65,9 @@ export function OverviewPage(): React.ReactElement {
       <section className="flex flex-col gap-4">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <Eyebrow variant="sunset">ACADEMIC RESEARCH PROTOTYPE // SIMULATION RUN</Eyebrow>
-          <Badge variant="info" dot>
+          {/* <Badge variant="info" dot>
             HYBRID GEO-ML DISPATCH
-          </Badge>
+          </Badge> */}
         </div>
         <h1 className="text-3xl sm:text-5xl font-normal text-canvas-fg tracking-tight leading-tight">
           AI-Assisted Emergency Blood-Donor Prioritization
@@ -86,7 +86,7 @@ export function OverviewPage(): React.ReactElement {
           <Button variant="outline" onClick={() => navigate('/donor')}>
             Donor Hub &amp; Availability
           </Button>
-          <Button variant="outline-sm" onClick={() => navigate('/privacy')}>
+          <Button variant="outline" onClick={() => navigate('/privacy')}>
             Privacy &amp; Data Ethics Policy
           </Button>
         </div>
@@ -108,7 +108,7 @@ export function OverviewPage(): React.ReactElement {
             <CardHeader>
               <div className="flex items-center justify-between mb-1">
                 <span className="font-mono text-xs text-sunset-glow">PILLAR 1</span>
-                <Badge variant="urgent">HARD BOUNDARY</Badge>
+                <Badge variant="info">HARD BOUNDARY</Badge>
               </div>
               <CardTitle className="text-lg">Deterministic Biological Gate</CardTitle>
               <CardDescription>
@@ -157,8 +157,8 @@ export function OverviewPage(): React.ReactElement {
           <Card className="flex flex-col justify-between">
             <CardHeader>
               <div className="flex items-center justify-between mb-1">
-                <span className="font-mono text-xs text-emerald-400">PILLAR 3</span>
-                <Badge variant="success">ZERO-KNOWLEDGE</Badge>
+                <span className="font-mono text-xs text-breeze-glow">PILLAR 3</span>
+                <Badge variant="info">ZERO-KNOWLEDGE</Badge>
               </div>
               <CardTitle className="text-lg">Zero-Knowledge Spatial Privacy</CardTitle>
               <CardDescription>
@@ -188,7 +188,7 @@ export function OverviewPage(): React.ReactElement {
         </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-          <div className="p-4 rounded-lg bg-canvas-card border border-canvas-subtle space-y-2">
+          <div className="p-4 rounded-[8px] bg-canvas-card border border-canvas-subtle space-y-2">
             <div className="w-6 h-6 rounded-full bg-sunset-edge/20 border border-sunset-edge/40 text-sunset-glow flex items-center justify-center font-mono text-xs font-semibold">
               1
             </div>
@@ -198,8 +198,8 @@ export function OverviewPage(): React.ReactElement {
             </p>
           </div>
 
-          <div className="p-4 rounded-lg bg-canvas-card border border-canvas-subtle space-y-2">
-            <div className="w-6 h-6 rounded-full bg-breeze-edge/20 border border-breeze-edge/40 text-breeze-glow flex items-center justify-center font-mono text-xs font-semibold">
+          <div className="p-4 rounded-[8px] bg-canvas-card border border-canvas-subtle space-y-2">
+            <div className="w-6 h-6 rounded-full bg-sunset-edge/20 border border-sunset-edge/40 text-sunset-glow flex items-center justify-center font-mono text-xs font-semibold">
               2
             </div>
             <div className="font-medium text-canvas-fg text-sm">Deterministic Hard Filter</div>
@@ -208,8 +208,8 @@ export function OverviewPage(): React.ReactElement {
             </p>
           </div>
 
-          <div className="p-4 rounded-lg bg-canvas-card border border-canvas-subtle space-y-2">
-            <div className="w-6 h-6 rounded-full bg-canvas-subtle/40 border border-canvas-subtle text-canvas-fg flex items-center justify-center font-mono text-xs font-semibold">
+          <div className="p-4 rounded-[8px] bg-canvas-card border border-canvas-subtle space-y-2">
+            <div className="w-6 h-6 rounded-full bg-sunset-edge/20 border border-sunset-edge/40 text-sunset-glow flex items-center justify-center font-mono text-xs font-semibold">
               3
             </div>
             <div className="font-medium text-canvas-fg text-sm">Tiered Batch Dispatch</div>
@@ -218,8 +218,8 @@ export function OverviewPage(): React.ReactElement {
             </p>
           </div>
 
-          <div className="p-4 rounded-lg bg-canvas-card border border-canvas-subtle space-y-2">
-            <div className="w-6 h-6 rounded-full bg-emerald-500/20 border border-emerald-500/40 text-emerald-400 flex items-center justify-center font-mono text-xs font-semibold">
+          <div className="p-4 rounded-[8px] bg-canvas-card border border-canvas-subtle space-y-2">
+            <div className="w-6 h-6 rounded-full bg-sunset-edge/20 border border-sunset-edge/40 text-sunset-glow flex items-center justify-center font-mono text-xs font-semibold">
               4
             </div>
             <div className="font-medium text-canvas-fg text-sm">Consent &amp; Contact Reveal</div>
@@ -240,14 +240,14 @@ export function OverviewPage(): React.ReactElement {
         <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
           <Card className="p-5 flex flex-col justify-between">
             <div className="space-y-2">
-              <Badge variant="neutral">FOR VOLUNTEERS</Badge>
+              <Badge variant="urgent">FOR VOLUNTEERS</Badge>
               <div className="text-base font-medium text-canvas-fg">Donor Hub &amp; Alerts</div>
               <p className="text-xs text-canvas-muted leading-relaxed">
                 Manage your dispatch availability, configure privacy-preserving approximate location, receive real-time emergency notifications, and inspect statutory cooldown timers.
               </p>
             </div>
             <div className="pt-4">
-              <Button variant="outline-sm" onClick={() => navigate('/donor')} className="w-full">
+              <Button variant="outline" onClick={() => navigate('/donor')} className="w-full">
                 Open Donor Hub →
               </Button>
             </div>
@@ -262,7 +262,7 @@ export function OverviewPage(): React.ReactElement {
               </p>
             </div>
             <div className="pt-4">
-              <Button variant="outline-sm" onClick={() => navigate('/hospital')} className="w-full">
+              <Button variant="outline" onClick={() => navigate('/hospital')} className="w-full">
                 Open Hospital Portal →
               </Button>
             </div>
@@ -270,14 +270,14 @@ export function OverviewPage(): React.ReactElement {
 
           <Card className="p-5 flex flex-col justify-between">
             <div className="space-y-2">
-              <Badge variant="info">FOR BLOOD BANKS</Badge>
+              <Badge variant="urgent">FOR BLOOD BANKS</Badge>
               <div className="text-base font-medium text-canvas-fg">Inventory &amp; Forecasting</div>
               <p className="text-xs text-canvas-muted leading-relaxed">
                 Track blood component stock levels, log completed donor transfusions, manage clinical deferrals, and view AI-assisted multi-day component demand forecasts.
               </p>
             </div>
             <div className="pt-4">
-              <Button variant="outline-sm" onClick={() => navigate('/blood-bank')} className="w-full">
+              <Button variant="outline" onClick={() => navigate('/blood-bank')} className="w-full">
                 Open Blood Bank Portal →
               </Button>
             </div>
