@@ -12,4 +12,5 @@ export * from './EmptyState.js';
 export * from './Skeleton.js';
 export * from './Spinner.js';
 export * from './NavBar.js';
+export * from './UserProfileMenu.js';
 export * from './AppShell.js';

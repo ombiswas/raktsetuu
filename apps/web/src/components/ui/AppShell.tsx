@@ -12,9 +12,9 @@ export interface SidebarRowItem {
 
 export interface AppShellProps {
   navBar: React.ReactNode;
-  sidebarItems?: SidebarRowItem[];
+  sidebarItems?: SidebarRowItem[] | undefined;
   children: React.ReactNode;
-  footer?: React.ReactNode;
+  footer?: React.ReactNode | undefined;
 }
 
 export function AppShell({
@@ -33,7 +33,11 @@ export function AppShell({
       {/* Primary Sticky Header */}
       {navBar}
 
-      <div className="flex-1 w-full max-w-7xl mx-auto flex flex-col md:flex-row">
+      <div
+        className={`flex-1 w-full max-w-7xl mx-auto ${
+          sidebarItems && sidebarItems.length > 0 ? 'flex flex-col md:flex-row' : 'flex flex-col'
+        }`}
+      >
         {/* Sidebar Nav (Desktop >= 768px) */}
         {sidebarItems && sidebarItems.length > 0 && (
           <aside
@@ -71,19 +75,38 @@ export function AppShell({
         )}
 
         {/* Semantic Main Landmark */}
-        <main id="main-content" tabIndex={-1} className="flex-1 p-6 md:p-8 outline-none">
+        <main
+          id="main-content"
+          tabIndex={-1}
+          className="flex-1 w-full px-4 sm:px-6 lg:px-8 py-6 md:py-8 outline-none"
+        >
           {children}
         </main>
       </div>
 
       {/* Semantic Footer */}
       {footer ? (
-        <footer className="border-t border-canvas-subtle py-6 px-6 text-xs text-canvas-muted text-center">
-          {footer}
+        <footer className="border-t border-canvas-subtle py-6 px-4 sm:px-6 lg:px-8 text-xs text-canvas-muted text-center">
+          <div className="max-w-7xl mx-auto">{footer}</div>
         </footer>
       ) : (
-        <footer className="border-t border-canvas-subtle py-6 px-6 text-xs text-canvas-muted text-center">
-          <p>© 2026 RaktSetu · Academic Research Prototype · No Clinical Decisions</p>
+        <footer className="border-t border-canvas-subtle py-6 px-4 sm:px-6 lg:px-8 text-xs text-canvas-muted text-center space-y-1.5">
+          <div className="max-w-7xl mx-auto space-y-1.5">
+            <p>© 2026 RaktSetu · Academic Research Prototype · No Clinical Decisions</p>
+            <div className="flex items-center justify-center gap-3 text-[11px] text-canvas-muted">
+              <a href="/" className="hover:text-canvas-fg no-underline">
+                System Overview
+              </a>
+              <span>·</span>
+              <a href="/research" className="hover:text-canvas-fg no-underline">
+                Benchmark Metrics
+              </a>
+              <span>·</span>
+              <a href="/privacy" className="hover:text-canvas-fg text-breeze-glow no-underline">
+                Privacy Policy
+              </a>
+            </div>
+          </div>
         </footer>
       )}
     </div>

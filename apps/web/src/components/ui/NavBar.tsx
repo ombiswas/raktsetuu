@@ -28,19 +28,21 @@ export function NavBar({
   return (
     <header className="sticky top-0 z-40 w-full border-b border-canvas-subtle bg-canvas-base/90 backdrop-blur">
       {/* Simulation Prototype Banner */}
-      <div className="bg-canvas-card border-b border-canvas-subtle px-6 py-1.5 flex items-center justify-between text-xs">
-        <div className="flex items-center gap-2">
-          <span className="w-2 h-2 rounded-full bg-sunset-glow animate-pulse" aria-hidden="true" />
-          <span className="caption-mono-sm text-sunset-glow">{simulationTag}</span>
+      <div className="bg-canvas-card border-b border-canvas-subtle">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-1.5 flex items-center justify-between text-xs">
+          <div className="flex items-center gap-2">
+            <span className="w-2 h-2 rounded-full bg-sunset-glow animate-pulse" aria-hidden="true" />
+            <span className="caption-mono-sm text-sunset-glow">{simulationTag}</span>
+          </div>
+          <span className="text-canvas-muted text-[11px] hidden sm:inline">
+            No Clinical Decisions · Deterministic Hard Constraints Enforced First
+          </span>
         </div>
-        <span className="text-canvas-muted text-[11px] hidden sm:inline">
-          No Clinical Decisions · Deterministic Hard Constraints Enforced First
-        </span>
       </div>
 
       {/* Main Navbar */}
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
-        <div className="flex items-center gap-8">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+        <div className="flex items-center gap-6 lg:gap-8 min-w-0">
           <a
             href="/"
             onClick={(e) => {
@@ -49,7 +51,7 @@ export function NavBar({
                 onNavigate('/');
               }
             }}
-            className="flex items-center gap-3 no-underline text-canvas-fg"
+            className="flex items-center gap-2.5 no-underline text-canvas-fg shrink-0"
           >
             <span className="text-xl font-normal tracking-tight text-canvas-fg">{brandName}</span>
             <span className="text-[11px] font-mono tracking-wider text-canvas-muted border border-canvas-subtle px-2 py-0.5 rounded-full">
@@ -58,7 +60,7 @@ export function NavBar({
           </a>
 
           {/* Desktop Nav Items */}
-          <nav aria-label="Main Navigation" className="hidden md:flex items-center gap-1">
+          <nav aria-label="Main Navigation" className="hidden md:flex items-center gap-1.5 overflow-x-auto py-1">
             {items.map((item) => (
               <a
                 key={item.href}
@@ -69,10 +71,10 @@ export function NavBar({
                     onNavigate(item.href);
                   }
                 }}
-                className={`px-3.5 py-1.5 rounded-full text-sm font-normal transition-colors no-underline ${
+                className={`px-3 py-1.5 rounded-full text-xs sm:text-sm transition-all no-underline whitespace-nowrap ${
                   item.active
-                    ? 'text-canvas-fg bg-canvas-card border border-canvas-subtle'
-                    : 'text-canvas-fg/80 hover:text-canvas-fg hover:bg-canvas-card/50'
+                    ? 'text-canvas-fg bg-canvas-card border border-canvas-subtle font-medium shadow-xs'
+                    : 'text-canvas-muted hover:text-canvas-fg hover:bg-canvas-card/50 font-normal'
                 }`}
               >
                 {item.label}
@@ -82,7 +84,7 @@ export function NavBar({
         </div>
 
         {/* Right Action & Mobile Toggle */}
-        <div className="flex items-center gap-3">
+        <div className="flex items-center gap-3 shrink-0">
           {rightAction && <div>{rightAction}</div>}
 
           {/* Mobile menu toggle */}
