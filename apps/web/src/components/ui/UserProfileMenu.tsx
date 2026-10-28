@@ -81,20 +81,16 @@ export function UserProfileMenu({
 
   return (
     <div className="relative" ref={menuRef}>
-      {/* Full Rounded Profile Icon Trigger Button (No Arrow) */}
+      {/* Clean Full Rounded Profile Icon Trigger Button */}
       <button
         type="button"
         onClick={() => setIsOpen(!isOpen)}
         aria-expanded={isOpen}
         aria-haspopup="true"
         aria-label={`User profile menu for ${user.fullName || user.email}`}
-        className="relative w-9 h-9 sm:w-10 sm:h-10 rounded-full border border-canvas-subtle bg-gradient-to-br from-[#2a2e39] to-[#1c1f26] hover:border-canvas-muted hover:shadow-md text-canvas-fg flex items-center justify-center font-mono font-medium text-xs sm:text-sm transition-all focus:outline-none focus:ring-2 focus:ring-sunset-glow/50 cursor-pointer shadow-inner"
+        className="relative flex items-center justify-center w-8 h-8 sm:w-9 sm:h-9 rounded-full border border-[#212327] bg-[#1a1c20] hover:border-[#7d8187] text-[#dadbdf] hover:text-[#ffffff] font-mono font-medium text-xs transition-colors cursor-pointer outline-none focus-visible:ring-1 focus-visible:ring-[#ffffff]"
       >
         <span>{initials}</span>
-        <span
-          className="absolute bottom-0 right-0 w-2.5 h-2.5 rounded-full bg-emerald-400 border-2 border-canvas-base"
-          aria-hidden="true"
-        />
       </button>
 
       {/* Profile Dropdown Popover */}
@@ -102,44 +98,44 @@ export function UserProfileMenu({
         <div
           role="menu"
           aria-orientation="vertical"
-          className="absolute right-0 top-full mt-2 w-72 rounded-xl bg-[#181a20] border border-canvas-subtle shadow-2xl p-3.5 z-50 flex flex-col gap-3 backdrop-blur-md animate-in fade-in zoom-in-95"
+          className="absolute right-0 top-full mt-2 w-64 sm:w-72 rounded-[8px] bg-[#191919] border border-[#212327] p-3 z-50 flex flex-col gap-2.5 shadow-none"
         >
           {/* User Identity Header */}
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-full bg-gradient-to-br from-[#2a2e39] to-[#1c1f26] border border-canvas-subtle flex items-center justify-center font-mono font-semibold text-sm text-canvas-fg shrink-0 shadow-inner">
+            <div className="w-8 h-8 rounded-full bg-[#1a1c20] border border-[#212327] flex items-center justify-center font-mono font-medium text-xs text-[#dadbdf] shrink-0">
               {initials}
             </div>
             <div className="min-w-0 flex-1">
-              <div className="text-sm font-medium text-canvas-fg truncate">
+              <div className="text-sm font-medium text-[#ffffff] truncate">
                 {user.fullName || 'Authenticated User'}
               </div>
-              <div className="text-xs font-mono text-canvas-muted truncate">
+              <div className="text-xs font-mono text-[#7d8187] truncate">
                 {user.email}
               </div>
             </div>
           </div>
 
-          <div className="flex items-center justify-between pt-1">
-            <span className="text-[10px] font-mono uppercase tracking-wider text-canvas-muted">
+          <div className="flex items-center justify-between pt-0.5">
+            <span className="text-[10px] font-mono uppercase tracking-wider text-[#7d8187]">
               ACCESS ROLE
             </span>
-            <Badge variant={getRoleBadgeVariant(user.role)} className="text-[10px] py-0 px-2">
+            <Badge variant={getRoleBadgeVariant(user.role)} size="sm">
               {user.role.toUpperCase()}
             </Badge>
           </div>
 
-          <div className="border-t border-canvas-subtle/50" />
+          <div className="border-t border-[#212327]" />
 
           {/* Quick Context Navigation */}
-          <div className="flex flex-col gap-1 text-xs">
+          <div className="flex flex-col gap-0.5 text-xs">
             {user.role === 'donor' && (
               <button
                 type="button"
                 onClick={() => handleLinkClick('/donor')}
-                className="w-full text-left px-2.5 py-1.5 rounded-lg text-canvas-fg hover:bg-canvas-card/60 transition-colors flex items-center justify-between"
+                className="w-full text-left px-2.5 py-1.5 rounded-[4px] text-[#dadbdf] hover:text-[#ffffff] hover:bg-[#1a1c20] transition-colors flex items-center justify-between group cursor-pointer"
               >
                 <span>Donor Operations Hub</span>
-                <span className="text-canvas-muted text-[10px] font-mono">→</span>
+                <span className="text-[#7d8187] group-hover:text-[#dadbdf] text-[10px] font-mono transition-colors">→</span>
               </button>
             )}
 
@@ -147,10 +143,10 @@ export function UserProfileMenu({
               <button
                 type="button"
                 onClick={() => handleLinkClick('/hospital')}
-                className="w-full text-left px-2.5 py-1.5 rounded-lg text-canvas-fg hover:bg-canvas-card/60 transition-colors flex items-center justify-between"
+                className="w-full text-left px-2.5 py-1.5 rounded-[4px] text-[#dadbdf] hover:text-[#ffffff] hover:bg-[#1a1c20] transition-colors flex items-center justify-between group cursor-pointer"
               >
                 <span>Hospital Dispatch Radar</span>
-                <span className="text-canvas-muted text-[10px] font-mono">→</span>
+                <span className="text-[#7d8187] group-hover:text-[#dadbdf] text-[10px] font-mono transition-colors">→</span>
               </button>
             )}
 
@@ -158,10 +154,10 @@ export function UserProfileMenu({
               <button
                 type="button"
                 onClick={() => handleLinkClick('/blood-bank')}
-                className="w-full text-left px-2.5 py-1.5 rounded-lg text-canvas-fg hover:bg-canvas-card/60 transition-colors flex items-center justify-between"
+                className="w-full text-left px-2.5 py-1.5 rounded-[4px] text-[#dadbdf] hover:text-[#ffffff] hover:bg-[#1a1c20] transition-colors flex items-center justify-between group cursor-pointer"
               >
                 <span>Blood Bank Inventory</span>
-                <span className="text-canvas-muted text-[10px] font-mono">→</span>
+                <span className="text-[#7d8187] group-hover:text-[#dadbdf] text-[10px] font-mono transition-colors">→</span>
               </button>
             )}
 
@@ -169,24 +165,24 @@ export function UserProfileMenu({
               <button
                 type="button"
                 onClick={() => handleLinkClick('/admin')}
-                className="w-full text-left px-2.5 py-1.5 rounded-lg text-canvas-fg hover:bg-canvas-card/60 transition-colors flex items-center justify-between"
+                className="w-full text-left px-2.5 py-1.5 rounded-[4px] text-[#dadbdf] hover:text-[#ffffff] hover:bg-[#1a1c20] transition-colors flex items-center justify-between group cursor-pointer"
               >
                 <span>Admin Console</span>
-                <span className="text-canvas-muted text-[10px] font-mono">→</span>
+                <span className="text-[#7d8187] group-hover:text-[#dadbdf] text-[10px] font-mono transition-colors">→</span>
               </button>
             )}
 
             <button
               type="button"
               onClick={() => handleLinkClick('/privacy')}
-              className="w-full text-left px-2.5 py-1.5 rounded-lg text-canvas-muted hover:text-canvas-fg hover:bg-canvas-card/60 transition-colors flex items-center justify-between"
+              className="w-full text-left px-2.5 py-1.5 rounded-[4px] text-[#7d8187] hover:text-[#ffffff] hover:bg-[#1a1c20] transition-colors flex items-center justify-between group cursor-pointer"
             >
               <span>Privacy &amp; Data Ethics Policy</span>
-              <span className="text-canvas-muted text-[10px] font-mono">→</span>
+              <span className="text-[#7d8187] group-hover:text-[#dadbdf] text-[10px] font-mono transition-colors">→</span>
             </button>
           </div>
 
-          <div className="border-t border-canvas-subtle/50" />
+          <div className="border-t border-[#212327]" />
 
           {/* Sign Out Button */}
           <button
@@ -195,7 +191,7 @@ export function UserProfileMenu({
               setIsOpen(false);
               onLogout();
             }}
-            className="w-full flex items-center justify-center gap-2 py-2 px-3 rounded-lg border border-sunset-edge/40 bg-sunset-edge/10 text-sunset-glow hover:bg-sunset-edge/20 text-xs font-mono font-medium transition-colors"
+            className="w-full flex items-center justify-center gap-2 py-2 px-3 rounded-[4px] border border-[#212327] bg-[#1a1c20] hover:border-[#ff7a17] hover:text-[#ffc285] text-xs font-mono font-medium text-[#dadbdf] transition-colors cursor-pointer"
           >
             <svg
               className="w-3.5 h-3.5"

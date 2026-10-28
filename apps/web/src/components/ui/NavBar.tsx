@@ -73,7 +73,7 @@ export function NavBar({
                 }}
                 className={`px-3 py-1.5 rounded-full text-xs sm:text-sm transition-all no-underline whitespace-nowrap ${
                   item.active
-                    ? 'text-canvas-fg bg-canvas-card border border-canvas-subtle font-medium shadow-xs'
+                    ? 'text-canvas-fg bg-canvas-card border border-canvas-subtle font-medium'
                     : 'text-canvas-muted hover:text-canvas-fg hover:bg-canvas-card/50 font-normal'
                 }`}
               >

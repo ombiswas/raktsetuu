@@ -2,11 +2,13 @@ import React from 'react';
 
 export interface BadgeProps extends React.HTMLAttributes<HTMLSpanElement> {
   variant?: 'neutral' | 'urgent' | 'info' | 'success';
+  size?: 'sm' | 'md' | 'lg';
   dot?: boolean;
 }
 
 export function Badge({
   variant = 'neutral',
+  size = 'sm',
   dot = false,
   className = '',
   children,
@@ -26,9 +28,12 @@ export function Badge({
     dotStyles = 'bg-[#ffffff]';
   }
 
+  const paddingStyles =
+    size === 'lg' ? 'px-3.5 py-1.5' : size === 'md' ? 'px-3 py-1' : 'px-2.5 py-0.5';
+
   return (
     <span
-      className={`inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full border text-xs font-mono tracking-wider uppercase ${badgeStyles} ${className}`.trim()}
+      className={`inline-flex items-center gap-1.5 ${paddingStyles} rounded-full border text-xs font-mono tracking-wider uppercase ${badgeStyles} ${className}`.trim()}
       {...props}
     >
       {dot && <span className={`w-1.5 h-1.5 rounded-full ${dotStyles}`} aria-hidden="true" />}
