@@ -137,7 +137,7 @@ export function LocationConsentCard({
       </CardHeader>
       <CardContent className="space-y-5">
         {/* Disclosure notice */}
-        <div className="flex items-start justify-between gap-3 p-3 rounded-lg bg-[#0e0f11] border border-[#212327] text-xs">
+        <div className="flex items-start justify-between gap-3 p-3 rounded-[8px] bg-[#1a1c20] border border-[#212327] text-xs">
           <p className="text-[#7d8187] leading-relaxed">
             Your coordinates are used strictly to calculate proximity bands for urgent hospital requests. They are never shared with hospitals, patients, or third parties.
           </p>
@@ -190,14 +190,14 @@ export function LocationConsentCard({
           {/* Consent checkbox */}
           <label
             htmlFor="location-consent-checkbox"
-            className="flex items-start gap-3 p-3 rounded-lg border border-[#212327] bg-[#0e0f11] cursor-pointer select-none group"
+            className="flex items-start gap-3 p-3 rounded-[8px] border border-[#212327] bg-[#1a1c20] cursor-pointer select-none group"
           >
             <input
               id="location-consent-checkbox"
               type="checkbox"
               checked={consentGiven}
               onChange={(e) => setConsentGiven(e.target.checked)}
-              className="mt-0.5 h-4 w-4 rounded border-[#2a2d34] bg-[#131417] accent-[#dadbdf] cursor-pointer"
+              className="mt-0.5 h-4 w-4 rounded border-[#212327] bg-[#191919] accent-[#dadbdf] cursor-pointer"
             />
             <span className="text-xs text-[#dadbdf] leading-relaxed">
               I give explicit, informed consent for RaktSetu to store my approximate coordinates for emergency dispatch matching. My precise location is never publicly disclosed.
@@ -206,12 +206,12 @@ export function LocationConsentCard({
 
           {/* Status / error banners */}
           {errorMessage && (
-            <div role="alert" className="p-3 rounded-lg bg-[#ff7a17]/8 border border-[#ff7a17]/30 text-xs font-mono text-[#ffc285]">
+            <div role="alert" className="p-3 rounded-[8px] bg-[#ff7a17]/8 border border-[#ff7a17]/30 text-xs font-mono text-[#ffc285]">
               {errorMessage}
             </div>
           )}
           {statusMessage && (
-            <div role="status" className="p-3 rounded-lg bg-[#a0c3ec]/8 border border-[#a0c3ec]/30 text-xs font-mono text-[#a0c3ec]">
+            <div role="status" className="p-3 rounded-[8px] bg-[#a0c3ec]/8 border border-[#a0c3ec]/30 text-xs font-mono text-[#a0c3ec]">
               {statusMessage}
             </div>
           )}
@@ -244,7 +244,7 @@ export function LocationConsentCard({
             {/* Visual privacy circle */}
             <div
               data-testid="coarse-circle-view"
-              className="h-44 w-full bg-[#0e0f11] rounded-lg border border-[#212327] relative flex items-center justify-center overflow-hidden"
+              className="h-44 w-full bg-[#1a1c20] rounded-[8px] border border-[#212327] relative flex items-center justify-center overflow-hidden"
               aria-label="Coarse approximate location circle without pinpoint marker"
             >
               {/* Dot grid background */}
@@ -266,7 +266,7 @@ export function LocationConsentCard({
               </div>
 
               {/* Privacy note */}
-              <div className="absolute bottom-2 inset-x-2 text-center text-[10px] font-mono text-[#7d8187] bg-[#0e0f11]/90 py-1 px-2 rounded border border-[#212327]">
+              <div className="absolute bottom-2 inset-x-2 text-center text-[10px] font-mono text-[#7d8187] bg-[#191919]/90 py-1 px-2 rounded-[6px] border border-[#212327]">
                 Coarse radius only. Precise coordinates are obfuscated.
               </div>
             </div>

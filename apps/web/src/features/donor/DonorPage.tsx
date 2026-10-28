@@ -60,18 +60,18 @@ export function DonorPage(): React.ReactElement {
     return (
       <div className="w-full pb-10 space-y-6">
         {/* Header skeleton */}
-        <Skeleton variant="rect" className="h-20 rounded-xl" />
+        <Skeleton variant="rect" className="h-20 rounded-[8px]" />
         {/* Alert banner skeleton */}
-        <Skeleton variant="rect" className="h-40 rounded-xl" />
+        <Skeleton variant="rect" className="h-40 rounded-[8px]" />
         {/* Two-col grid skeleton */}
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
           <div className="space-y-5">
-            <Skeleton variant="rect" className="h-52 rounded-xl" />
-            <Skeleton variant="rect" className="h-52 rounded-xl" />
+            <Skeleton variant="rect" className="h-52 rounded-[8px]" />
+            <Skeleton variant="rect" className="h-52 rounded-[8px]" />
           </div>
           <div className="space-y-5">
-            <Skeleton variant="rect" className="h-52 rounded-xl" />
-            <Skeleton variant="rect" className="h-52 rounded-xl" />
+            <Skeleton variant="rect" className="h-52 rounded-[8px]" />
+            <Skeleton variant="rect" className="h-52 rounded-[8px]" />
           </div>
         </div>
       </div>
@@ -82,7 +82,7 @@ export function DonorPage(): React.ReactElement {
   if (errorMessage || !profile) {
     return (
       <div className="flex flex-col items-center justify-center gap-4 py-24 text-center">
-        <div className="w-10 h-10 rounded-full border border-[#ff7a17]/40 bg-[#ff7a17]/8 flex items-center justify-center text-[#ffc285] text-sm font-mono">
+        <div className="w-10 h-10 rounded-full border border-[#ff7a17]/40 bg-[#1a1c20] flex items-center justify-center text-[#ffc285] text-sm font-mono">
           !
         </div>
         <div>
@@ -105,37 +105,33 @@ export function DonorPage(): React.ReactElement {
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-5 pb-5 border-b border-[#212327]">
         {/* Identity */}
         <div className="flex items-center gap-3">
-          <div className="w-10 h-10 shrink-0 rounded-lg bg-[#1a1c20] border border-[#212327] flex items-center justify-center font-mono font-semibold text-sm text-[#dadbdf] select-none">
+          <div className="w-10 h-10 shrink-0 rounded-[8px] bg-[#1a1c20] border border-[#212327] flex items-center justify-center font-mono font-semibold text-sm text-[#dadbdf] select-none">
             {getInitials(profile.fullName)}
           </div>
           <div>
             <div className="flex items-center gap-2">
               <span className="text-sm font-medium text-[#ffffff]">{profile.fullName}</span>
-              <span className="text-[10px] font-mono uppercase tracking-widest px-1.5 py-0.5 rounded border border-emerald-500/25 bg-emerald-500/8 text-emerald-400">
-                Verified
-              </span>
+              <Badge variant="info" size="md">Verified</Badge>
             </div>
             <p className="text-xs text-[#7d8187] mt-0.5">Donor Hub · ID {profile.id.slice(0, 8).toUpperCase()}</p>
           </div>
         </div>
 
-        {/* Stats row */}
+        {/* Stats row - standardized pill badges with matching height and geometry */}
         <div className="flex items-center gap-2 flex-wrap">
           {/* Blood group */}
-          <div className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#1a1c20] border border-[#212327]">
-            <span className="font-mono text-sm font-bold text-[#ffc285]">{profile.bloodGroup}</span>
-            <span className="text-[10px] font-mono text-[#7d8187]">· {getBloodTypeLabel(profile.bloodGroup)}</span>
-          </div>
-          {/* Eligibility */}
-          <span className={`text-xs font-mono px-2.5 py-1.5 rounded-lg border ${
-            isEligibleNow
-              ? 'border-emerald-500/25 bg-emerald-500/8 text-emerald-400'
-              : 'border-[#ff7a17]/25 bg-[#ff7a17]/8 text-[#ffc285]'
-          }`}>
-            {isEligibleNow ? 'Eligible' : 'In cooldown'}
+          <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full border border-[#212327] bg-[#1a1c20] text-xs font-mono tracking-wider">
+            <span className="font-bold text-[#ffc285]">{profile.bloodGroup}</span>
+            <span className="text-[#7d8187] uppercase text-[11px]">· {getBloodTypeLabel(profile.bloodGroup)}</span>
           </span>
+
+          {/* Eligibility */}
+          <Badge variant={isEligibleNow ? 'neutral' : 'urgent'} size="md" dot={!isEligibleNow}>
+            {isEligibleNow ? 'Eligible' : 'In Cooldown'}
+          </Badge>
+
           {/* Dispatch */}
-          <Badge variant={profile.isAvailable ? 'success' : 'neutral'} dot>
+          <Badge variant={profile.isAvailable ? 'success' : 'neutral'} size="md" dot>
             {profile.isAvailable ? 'Active' : 'Paused'}
           </Badge>
         </div>

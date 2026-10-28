@@ -166,10 +166,10 @@ export function RespondToRequestPage(): React.ReactElement {
               {optimisticResponse && (
                 <div
                   role="status"
-                  className={`flex items-center justify-between px-4 py-3 rounded-lg border font-mono text-xs ${
+                  className={`flex items-center justify-between px-4 py-3 rounded-[8px] border font-mono text-xs ${
                     optimisticResponse === 'accepted'
-                      ? 'border-emerald-500/30 bg-emerald-500/8 text-emerald-400'
-                      : 'border-[#212327] bg-[#0e0f11] text-[#7d8187]'
+                      ? 'border-[#a0c3ec]/40 bg-[#1a1c20] text-[#a0c3ec]'
+                      : 'border-[#212327] bg-[#1a1c20] text-[#7d8187]'
                   }`}
                 >
                   <span>
@@ -244,7 +244,7 @@ function MetricCell({
     : 'text-[#dadbdf]';
 
   return (
-    <div className="bg-[#0e0f11] px-3 py-3">
+    <div className="bg-[#1a1c20] px-3 py-3">
       <span className="block font-mono uppercase text-[10px] tracking-widest text-[#7d8187] mb-1">{label}</span>
       <span className={`${large ? 'text-2xl font-semibold' : 'text-sm font-medium'} ${valueColor} ${capitalize ? 'capitalize' : ''}`}>
         {value}

@@ -77,7 +77,7 @@ export function DonorProfileCard({ profile, onProfileUpdated }: DonorProfileCard
       <CardContent>
         <form onSubmit={handleSubmit(onSubmit)} className="space-y-4" noValidate>
           {/* Immutable clinical facts */}
-          <div className="grid grid-cols-3 gap-px bg-[#212327] rounded-lg overflow-hidden">
+          <div className="grid grid-cols-3 gap-px bg-[#212327] rounded-[8px] overflow-hidden">
             <ImmutableCell label="Blood Group" value={profile.bloodGroup} accent />
             <ImmutableCell label="Biological Sex" value={profile.sex} capitalize />
             <ImmutableCell label="Date of Birth" value={profile.dateOfBirth} />
@@ -137,7 +137,7 @@ function ImmutableCell({
   capitalize?: boolean;
 }) {
   return (
-    <div className="bg-[#0e0f11] px-3 py-2.5">
+    <div className="bg-[#1a1c20] px-3 py-2.5">
       <span className="block font-mono uppercase text-[10px] tracking-widest text-[#7d8187] mb-0.5">{label}</span>
       <span className={`text-sm font-semibold ${accent ? 'text-[#ffc285]' : 'text-[#dadbdf]'} ${capitalize ? 'capitalize' : ''}`}>
         {value}

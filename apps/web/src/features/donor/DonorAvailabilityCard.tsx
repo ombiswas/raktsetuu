@@ -99,7 +99,7 @@ export function DonorAvailabilityCard({
       </CardHeader>
       <CardContent className="space-y-4">
         {/* Eligibility row */}
-        <div className="flex items-center justify-between gap-3 p-3 rounded-lg bg-[#0e0f11] border border-[#212327] text-xs">
+        <div className="flex items-center justify-between gap-3 p-3 rounded-[8px] bg-[#1a1c20] border border-[#212327] text-xs">
           <div>
             <span className="block font-mono uppercase text-[10px] tracking-widest text-[#7d8187] mb-0.5">
               Donation Interval
@@ -166,7 +166,7 @@ export function DonorAvailabilityCard({
         )}
 
         {errorMessage && (
-          <div role="alert" className="p-3 rounded-lg bg-[#ff7a17]/8 border border-[#ff7a17]/30 text-xs font-mono text-[#ffc285]">
+          <div role="alert" className="p-3 rounded-[8px] bg-[#ff7a17]/8 border border-[#ff7a17]/30 text-xs font-mono text-[#ffc285]">
             {errorMessage}
           </div>
         )}

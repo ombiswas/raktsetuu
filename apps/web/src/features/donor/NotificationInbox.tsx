@@ -181,10 +181,10 @@ export function NotificationInbox(): React.ReactElement {
               {/* Stream indicator pill */}
               <span
                 data-testid="stream-status"
-                className={`text-[10px] font-mono px-1.5 py-0.5 rounded border ${
+                className={`text-[10px] font-mono px-1.5 py-0.5 rounded-full border ${
                   streamActive
-                    ? 'border-emerald-500/30 text-emerald-400 bg-emerald-500/8'
-                    : 'border-[#212327] text-[#7d8187] bg-[#0e0f11]'
+                    ? 'border-[#a0c3ec]/40 text-[#a0c3ec] bg-[#1a1c20]'
+                    : 'border-[#212327] text-[#7d8187] bg-[#1a1c20]'
                 }`}
               >
                 {streamActive ? 'Live' : 'Polling'}
@@ -206,14 +206,14 @@ export function NotificationInbox(): React.ReactElement {
       <CardContent className="space-y-4">
         {/* Push opt-in prompt */}
         {pushStatus === 'prompt' && (
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-3 rounded-lg bg-[#0e0f11] border border-[#212327] text-xs">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-3 rounded-[8px] bg-[#1a1c20] border border-[#212327] text-xs">
             <div>
               <p className="font-medium text-[#dadbdf]">Enable push notifications</p>
               <p className="text-[#7d8187] mt-0.5">Receive lock-screen alerts even when the app is in the background.</p>
             </div>
             <Button
               type="button"
-              variant="outline-sm"
+              variant="outline"
               onClick={handleEnablePush}
               isLoading={isPushLoading}
               className="shrink-0"
@@ -224,7 +224,7 @@ export function NotificationInbox(): React.ReactElement {
         )}
 
         {statusNotice && (
-          <div role="status" className="p-3 rounded-lg bg-[#a0c3ec]/8 border border-[#a0c3ec]/30 text-xs font-mono text-[#a0c3ec]">
+          <div role="status" className="p-3 rounded-[8px] bg-[#a0c3ec]/8 border border-[#a0c3ec]/30 text-xs font-mono text-[#a0c3ec]">
             {statusNotice}
           </div>
         )}
@@ -232,8 +232,8 @@ export function NotificationInbox(): React.ReactElement {
         {/* Notification list */}
         {isLoading ? (
           <div className="space-y-3">
-            <Skeleton variant="rect" className="h-[72px]" />
-            <Skeleton variant="rect" className="h-[72px]" />
+            <Skeleton variant="rect" className="h-[72px] rounded-[8px]" />
+            <Skeleton variant="rect" className="h-[72px] rounded-[8px]" />
           </div>
         ) : notifications.length === 0 ? (
           <EmptyState
@@ -249,12 +249,12 @@ export function NotificationInbox(): React.ReactElement {
               return (
                 <div
                   key={item.id}
-                  className={`rounded-lg border transition-colors ${
+                  className={`rounded-[8px] border transition-colors ${
                     isUrgent
-                      ? 'border-[#ff7a17]/30 bg-[#ff7a17]/5'
+                      ? 'border-[#ff7a17]/40 bg-[#1a1c20]'
                       : isUnread
-                      ? 'border-[#2a2d34] bg-[#1a1c20]'
-                      : 'border-[#1a1c20] bg-[#131417]'
+                      ? 'border-[#212327] bg-[#1a1c20]'
+                      : 'border-[#212327] bg-[#191919]'
                   }`}
                 >
                   {/* Top row: title + badges */}
@@ -296,7 +296,7 @@ export function NotificationInbox(): React.ReactElement {
                       {isUnread && (
                         <Button
                           type="button"
-                          variant="outline-sm"
+                          variant="outline"
                           onClick={(e) => handleMarkAsRead(item.id, e)}
                         >
                           Mark read
@@ -307,7 +307,6 @@ export function NotificationInbox(): React.ReactElement {
                           type="button"
                           variant="primary"
                           onClick={() => handleOpenAlert(item)}
-                          className="text-xs py-1 px-3"
                         >
                           Respond
                         </Button>
