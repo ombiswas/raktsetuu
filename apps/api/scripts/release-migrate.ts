@@ -64,6 +64,12 @@ async function runReleaseMigration(): Promise<void> {
 
   try {
     console.log('[release-migrate] Connecting to target PostgreSQL database...');
+    try {
+      const parsedUrl = new URL(connectionString);
+      console.log(`[release-migrate] Target: host=${parsedUrl.host}, user=${parsedUrl.username}, database=${parsedUrl.pathname}`);
+    } catch {
+      // Ignored if custom connection string format
+    }
     await client.connect();
 
     console.log('[release-migrate] Ensuring PostGIS extension is enabled...');
