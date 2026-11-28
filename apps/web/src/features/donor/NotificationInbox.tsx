@@ -159,7 +159,7 @@ export function NotificationInbox(): React.ReactElement {
         })
       });
 
-      setStatusNotice('Web Push enabled for emergency alerts.');
+      setStatusNotice('Web Push notifications enabled for emergency alerts.');
     } catch (err) {
       setStatusNotice(err instanceof Error ? err.message : 'Push opt-in could not be completed.');
     } finally {
@@ -218,7 +218,7 @@ export function NotificationInbox(): React.ReactElement {
               isLoading={isPushLoading}
               className="shrink-0"
             >
-              Enable
+              Enable Web Push
             </Button>
           </div>
         )}
@@ -279,14 +279,14 @@ export function NotificationInbox(): React.ReactElement {
                       <span className={`text-sm font-medium ${isUrgent ? 'text-[#ffc285]' : 'text-[#dadbdf]'}`}>
                         Emergency {item.payload?.bloodGroup || ''} Blood Request
                       </span>
-                      {isUrgent && <Badge variant="urgent">Critical</Badge>}
+                      {isUrgent && <Badge variant="urgent">CRITICAL NEED</Badge>}
                     </div>
                   </div>
 
                   {/* Meta row + actions */}
                   <div className="flex items-center justify-between gap-3 px-4 pb-3.5">
                     <div className="flex items-center gap-3 text-xs font-mono text-[#7d8187]">
-                      <span>~{item.payload?.approximateDistanceKm ?? 3} km</span>
+                      <span>approx. ~{item.payload?.approximateDistanceKm ?? 3} km away</span>
                       <span>·</span>
                       <span>{new Date(item.createdAt).toLocaleTimeString()}</span>
                       {item.payload?.units && <><span>·</span><span>{item.payload.units} unit(s)</span></>}

@@ -108,7 +108,7 @@ export function LocationConsentCard({
         lng: Number(longitude),
         updatedAt: res.locationUpdatedAt
       });
-      setStatusMessage('Location saved with explicit consent.');
+      setStatusMessage('Geospatial location saved with explicit consent.');
       if (onLocationSaved) {
         onLocationSaved();
       }
@@ -124,7 +124,7 @@ export function LocationConsentCard({
       <CardHeader>
         <div className="flex items-start justify-between gap-3">
           <div>
-            <Eyebrow variant="breeze" size="sm">SPATIAL PRIVACY</Eyebrow>
+            <Eyebrow variant="breeze" size="sm">TRANSPARENCY DISCLOSURE &amp; CONSENT NOTICE</Eyebrow>
             <CardTitle className="mt-0.5">Location &amp; Proximity Routing</CardTitle>
           </div>
           <Badge variant={savedCoarseCenter ? 'success' : 'neutral'}>
@@ -163,7 +163,7 @@ export function LocationConsentCard({
               isLoading={isGpsLoading}
               className="shrink-0"
             >
-              Use Device GPS
+              Acquire via Device GPS
             </Button>
           </div>
 
@@ -223,7 +223,7 @@ export function LocationConsentCard({
               isLoading={isSubmitting}
               disabled={!consentGiven}
             >
-              Save Location
+              Save Location with Explicit Consent
             </Button>
           </div>
         </form>
@@ -267,7 +267,7 @@ export function LocationConsentCard({
 
               {/* Privacy note */}
               <div className="absolute bottom-2 inset-x-2 text-center text-[10px] font-mono text-[#7d8187] bg-[#191919]/90 py-1 px-2 rounded-[6px] border border-[#212327]">
-                Coarse radius only. Precise coordinates are obfuscated.
+                Coarse radius representation. Precise coordinates are obfuscated.
               </div>
             </div>
           </div>

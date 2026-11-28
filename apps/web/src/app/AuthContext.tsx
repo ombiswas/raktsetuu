@@ -21,7 +21,7 @@ export interface AuthContextValue {
   isAuthenticated: boolean;
   accessToken: string | null;
   isBootstrapping: boolean;
-  login: (email: string, password: string) => Promise<void>;
+  login: (email: string, password: string) => Promise<AuthUser | void>;
   logout: () => Promise<void>;
   setAuthSession: (user: AuthUser, token: string) => void;
   updateUser: (patch: Partial<AuthUser>) => void;
@@ -66,7 +66,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }): React
   }, [clearAuthSession]);
 
   const login = useCallback(
-    async (email: string, password: string) => {
+    async (email: string, password: string): Promise<AuthUser> => {
       const res = await apiFetch<{
         accessToken: string;
         user: AuthUser;
@@ -78,7 +78,9 @@ export function AuthProvider({ children }: { children: React.ReactNode }): React
 
       if (res && res.accessToken && res.user) {
         setAuthSession(res.user, res.accessToken);
+        return res.user;
       }
+      throw new Error('Login failed: invalid response from server');
     },
     [setAuthSession]
   );

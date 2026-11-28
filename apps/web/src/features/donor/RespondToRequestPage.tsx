@@ -111,7 +111,7 @@ export function RespondToRequestPage(): React.ReactElement {
             </div>
             {requestData && (
               <Badge variant={isUrgent ? 'urgent' : 'neutral'}>
-                {requestData.urgency.toUpperCase()}
+                {requestData.urgency.toUpperCase() === 'CRITICAL' ? 'CRITICAL PRIORITY' : requestData.urgency.toUpperCase()}
               </Badge>
             )}
           </div>
@@ -176,7 +176,9 @@ export function RespondToRequestPage(): React.ReactElement {
                     Decision: <strong>{optimisticResponse.toUpperCase()}</strong>
                   </span>
                   <span>
-                    {optimisticResponse === 'accepted' ? 'Contact revealed to hospital' : 'Declined voluntarily'}
+                    {optimisticResponse === 'accepted'
+                      ? 'Emergency request accepted. Contact revealed to hospital.'
+                      : 'Declined voluntarily'}
                   </span>
                 </div>
               )}
@@ -198,7 +200,7 @@ export function RespondToRequestPage(): React.ReactElement {
                     disabled={optimisticResponse === 'declined'}
                     className="w-full sm:w-auto"
                   >
-                    {optimisticResponse === 'declined' ? 'Declined' : 'Decline'}
+                    {optimisticResponse === 'declined' ? 'Declined' : 'Decline Request'}
                   </Button>
 
                   <Button

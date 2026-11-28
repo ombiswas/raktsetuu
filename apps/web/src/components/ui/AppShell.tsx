@@ -92,7 +92,7 @@ export function AppShell({
       ) : (
         <footer className="border-t border-canvas-subtle py-6 px-4 sm:px-6 lg:px-8 text-xs text-canvas-muted text-center space-y-1.5">
           <div className="max-w-7xl mx-auto space-y-1.5">
-            <p>© 2026 RaktSetu · Academic Research Prototype · No Clinical Decisions</p>
+            <p>© 2026 RaktSetu · Real-Time Emergency Blood Prioritization Network</p>
             <div className="flex items-center justify-center gap-3 text-[11px] text-canvas-muted">
               <a href="/" className="hover:text-canvas-fg no-underline">
                 System Overview

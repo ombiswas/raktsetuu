@@ -106,7 +106,7 @@ export function DonorAvailabilityCard({
             </span>
             <span className="font-medium text-[#dadbdf]">
               {isEligibleNow
-                ? '90-day cooldown satisfied — clinically eligible'
+                ? 'Statutory 90-day cooldown satisfied — clinically eligible'
                 : `Next eligible: ${new Date(profile.eligibleAfter!).toLocaleDateString()}`}
             </span>
           </div>
@@ -119,7 +119,7 @@ export function DonorAvailabilityCard({
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div>
             <p className="text-sm font-medium text-[#dadbdf]">
-              {isAvailable ? 'Accepting emergency dispatches' : 'Dispatch paused'}
+              {isAvailable ? 'Ready for dispatch' : 'Dispatch paused'}
             </p>
             <p className="text-xs text-[#7d8187] mt-0.5">
               {isAvailable
@@ -133,7 +133,7 @@ export function DonorAvailabilityCard({
             onClick={() => handleToggle(!isAvailable)}
             isLoading={isUpdating}
           >
-            {isAvailable ? 'Pause' : 'Activate'}
+            {isAvailable ? 'Pause availability' : 'Activate availability'}
           </Button>
         </div>
 

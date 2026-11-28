@@ -160,13 +160,22 @@ export const handlers = [
       );
     }
 
+    let role: 'donor' | 'hospital' | 'blood_bank' | 'admin' = 'donor';
+    if (body.email?.includes('admin')) {
+      role = 'admin';
+    } else if (body.email?.includes('hospital')) {
+      role = 'hospital';
+    } else if (body.email?.includes('bloodbank') || body.email?.includes('blood-bank') || body.email?.includes('bank')) {
+      role = 'blood_bank';
+    }
+
     return HttpResponse.json({
       accessToken: 'test-access-token-jwt',
       expiresIn: 900,
       user: {
         id: 'd-101',
         email: body.email || 'donor@example.com',
-        role: 'donor',
+        role,
         status: 'active',
         fullName: 'Aarav Patel'
       }

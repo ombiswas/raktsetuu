@@ -66,9 +66,9 @@ export function DonationHistoryCard(): React.ReactElement {
             <table className="w-full text-xs">
               <thead>
                 <tr className="border-b border-[#212327]">
-                  <th className="text-left font-mono uppercase tracking-widest text-[10px] text-[#7d8187] pb-2 pr-4">Date</th>
-                  <th className="text-left font-mono uppercase tracking-widest text-[10px] text-[#7d8187] pb-2 pr-4">Facility</th>
-                  <th className="text-right font-mono uppercase tracking-widest text-[10px] text-[#7d8187] pb-2">Units</th>
+                  <th className="text-left font-mono uppercase tracking-widest text-[10px] text-[#7d8187] pb-2 pr-4">DATE</th>
+                  <th className="text-left font-mono uppercase tracking-widest text-[10px] text-[#7d8187] pb-2 pr-4">BLOOD BANK / FACILITY</th>
+                  <th className="text-right font-mono uppercase tracking-widest text-[10px] text-[#7d8187] pb-2">UNITS</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-[#1a1c20]">
@@ -78,7 +78,7 @@ export function DonationHistoryCard(): React.ReactElement {
                       {new Date(item.donatedAt).toLocaleDateString()}
                     </td>
                     <td className="py-2.5 pr-4 font-medium text-[#dadbdf]">{item.bloodBankName}</td>
-                    <td className="py-2.5 text-right font-mono text-[#7d8187]">{item.units}</td>
+                    <td className="py-2.5 text-right font-mono text-[#7d8187]">{item.units} unit(s)</td>
                   </tr>
                 ))}
               </tbody>

@@ -19,7 +19,7 @@ export function NavBar({
   items,
   brandName = 'RaktSetu',
   version = 'v0.1.0-alpha',
-  simulationTag = 'ACADEMIC RESEARCH PROTOTYPE // SIMULATION RUN',
+  simulationTag = 'SIMULATION RUN · EMERGENCY BLOOD NETWORK',
   rightAction,
   onNavigate
 }: NavBarProps): React.ReactElement {
@@ -35,7 +35,7 @@ export function NavBar({
             <span className="caption-mono-sm text-sunset-glow">{simulationTag}</span>
           </div>
           <span className="text-canvas-muted text-[11px] hidden sm:inline">
-            No Clinical Decisions · Deterministic Hard Constraints Enforced First
+            Real-Time Geospatial Prioritization · Deterministic Biological Safety
           </span>
         </div>
       </div>

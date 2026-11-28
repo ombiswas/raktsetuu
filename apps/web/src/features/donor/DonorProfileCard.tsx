@@ -116,7 +116,7 @@ export function DonorProfileCard({ profile, onProfileUpdated }: DonorProfileCard
 
           <div className="flex justify-end pt-1">
             <Button type="submit" variant="primary" isLoading={isSubmitting}>
-              Save Changes
+              Save Profile Changes
             </Button>
           </div>
         </form>
