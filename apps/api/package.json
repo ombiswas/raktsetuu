@@ -60,6 +60,7 @@
     "vitest": "^3.0.6"
   },
   "overrides": {
-    "@fastify/static": "10.1.6"
+    "@fastify/static": "10.1.6",
+    "zod-to-json-schema": "3.24.6"
   }
 }
